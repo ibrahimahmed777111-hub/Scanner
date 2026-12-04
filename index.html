@@ -9,156 +9,230 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet"/>
 <style>
 :root{
-  --bg:#040814;--glass:rgba(13,21,40,.80);--card:rgba(20,30,54,.86);
-  --bd:rgba(99,130,196,.25);--tx:#f8fafc;--mu:#94a3b8;
-  --ac:#10b981;--bl:#3b82f6;--cy:#06b6d4
+  --bg:#050811;--glass:rgba(13,19,35,.82);--card:rgba(18,27,48,.88);
+  --bd:rgba(148,163,184,.18);--bd-glow:rgba(56,189,248,.38);
+  --tx:#f8fafc;--mu:#94a3b8;--ac:#10b981;--sky:#0ea5e9;--gold:#f59e0b
 }
 *{box-sizing:border-box}
 html,body{
   margin:0;padding:0;overflow-x:hidden;min-height:100vh;color:var(--tx);
-  font-family:"Hind Siliguri","Plus Jakarta Sans",system-ui,sans-serif;line-height:1.45;
+  font-family:"Hind Siliguri","Plus Jakarta Sans",system-ui,sans-serif;line-height:1.48;
   background:
-    radial-gradient(650px circle at 15% 0%,rgba(37,99,235,.22),transparent 55%),
-    radial-gradient(550px circle at 85% 10%,rgba(16,185,129,.16),transparent 50%),
-    #040814;
+    radial-gradient(700px circle at 10% -5%,rgba(14,165,233,.18),transparent 52%),
+    radial-gradient(600px circle at 90% 5%,rgba(16,185,129,.14),transparent 48%),
+    radial-gradient(500px circle at 50% 100%,rgba(99,102,241,.12),transparent 55%),
+    var(--bg);
 }
-.wrap{max-width:940px;margin:0 auto;padding:12px}
+.wrap{max-width:960px;margin:0 auto;padding:14px 12px}
+
+/* Luxury Hero Header with Locked Transparent Portrait (akash.jpg) */
 header{
-  display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;
-  background:linear-gradient(155deg,rgba(19,34,74,.88),rgba(10,17,36,.92));
-  backdrop-filter:blur(14px);border:1px solid rgba(59,130,246,.42);
-  box-shadow:0 12px 36px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);
-  border-radius:20px;padding:16px 14px;margin-bottom:14px
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
+  background:linear-gradient(155deg,rgba(12,20,42,.92),rgba(7,12,26,.95));
+  border:1px solid rgba(56,189,248,.36);
+  box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.1);
+  border-radius:22px;padding:24px 16px 20px;margin-bottom:16px
 }
+.hdr-bg{
+  position:absolute;inset:0;background-image:url("akash.jpg");
+  background-position:center 20%;background-size:cover;background-repeat:no-repeat;
+  opacity:.38;filter:contrast(1.06) saturate(1.12);pointer-events:none;z-index:0
+}
+.hdr-shade{
+  position:absolute;inset:0;
+  background:radial-gradient(circle at center,rgba(6,10,22,.42) 0%,rgba(6,10,22,.82) 100%);
+  pointer-events:none;z-index:0
+}
+header>*:not(.hdr-bg):not(.hdr-shade){position:relative;z-index:1}
+
 .btitle{
-  margin:0;font-size:clamp(1.15rem,4.5vw,1.6rem);font-weight:800;
-  background:linear-gradient(95deg,#fff,#93c5fd 50%,#34d399);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  display:flex;align-items:center;justify-content:center;gap:8px
+  margin:0;font-size:clamp(1.22rem,4.6vw,1.72rem);font-weight:800;letter-spacing:-.2px;
+  color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.85);
+  display:flex;align-items:center;justify-content:center;gap:9px
+}
+.btitle span.grad{
+  background:linear-gradient(95deg,#fff 0%,#bae6fd 52%,#6ee7b7 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent
 }
 .bicon{
-  display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;
-  border-radius:10px;background:linear-gradient(135deg,#3b82f6,#10b981);color:#fff;
-  -webkit-text-fill-color:initial
+  display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+  border-radius:11px;background:linear-gradient(135deg,#0ea5e9,#10b981);color:#fff;
+  box-shadow:0 6px 16px rgba(14,165,233,.35);flex-shrink:0
 }
 .bcredit{
-  font-size:.78rem;font-weight:700;color:#a7f3d0;
-  background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.32);
-  padding:4px 14px;border-radius:999px
+  font-size:.78rem;font-weight:700;color:#fde68a;letter-spacing:.35px;
+  background:rgba(15,23,42,.72);border:1px solid rgba(245,158,11,.42);
+  padding:4px 15px;border-radius:999px;backdrop-filter:blur(8px)
 }
 .tools{
   display:flex;flex-wrap:wrap;justify-content:center;gap:5px;
-  background:rgba(5,10,22,.7);border:1px solid var(--bd);padding:4px;border-radius:12px
+  background:rgba(5,9,20,.78);border:1px solid rgba(148,163,184,.22);
+  padding:4px;border-radius:13px;backdrop-filter:blur(8px);margin-top:2px
 }
 .mbtn{
   cursor:pointer;border:1px solid transparent;background:transparent;color:var(--mu);
-  padding:7px 12px;border-radius:9px;font-size:.78rem;font-weight:700;
+  padding:7px 13px;border-radius:9px;font-size:.79rem;font-weight:700;
   display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:.18s
 }
-.mbtn:hover{color:#fff;background:rgba(255,255,255,.06)}
-.mbtn.active{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;box-shadow:0 3px 12px rgba(37,99,235,.4)}
-.mbtn.pill{border-color:rgba(148,163,184,.24);color:#cbd5e1;background:rgba(30,41,59,.65)}
-.mbtn.emerald{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+.mbtn:hover{color:#fff;background:rgba(255,255,255,.07)}
+.mbtn.active{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;box-shadow:0 4px 14px rgba(14,165,233,.35)}
+.mbtn.pill{border-color:rgba(148,163,184,.22);color:#cbd5e1;background:rgba(30,41,59,.68)}
+.mbtn.emerald{background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 4px 14px rgba(16,185,129,.3)}
+.mbtn.danger{border-color:rgba(239,68,68,.35);color:#fca5a5;background:rgba(239,68,68,.12)}
 
 .panel{
-  background:var(--glass);backdrop-filter:blur(12px);
-  border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:14px;
-  box-shadow:0 8px 28px rgba(0,0,0,.3)
+  background:var(--glass);backdrop-filter:blur(14px);
+  border:1px solid var(--bd);border-radius:20px;padding:16px;margin-bottom:14px;
+  box-shadow:0 12px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.04)
 }
 .dz{
-  border:2px dashed rgba(59,130,246,.55);border-radius:14px;padding:22px 14px;text-align:center;
-  background:radial-gradient(circle at center,rgba(30,58,138,.22),rgba(8,14,30,.65));transition:.2s
+  border:1.5px dashed rgba(56,189,248,.48);border-radius:16px;padding:20px 14px;text-align:center;
+  background:radial-gradient(circle at top,rgba(14,165,233,.12),rgba(8,13,28,.7));transition:.22s
 }
 .dz.over{border-color:var(--ac);background:rgba(16,185,129,.12)}
 .utitle{font-size:1.06rem;font-weight:800;color:#fff}
-.usub{font-size:.8rem;color:#6ee7b7;margin-top:4px}
-.uacts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+.usub{font-size:.8rem;color:#5eead4;margin-top:4px;font-weight:600}
+
+.pmode-bar{
+  display:inline-flex;flex-wrap:wrap;justify-content:center;gap:5px;
+  background:rgba(5,9,20,.82);border:1px solid rgba(56,189,248,.28);
+  padding:5px;border-radius:13px;margin-top:14px
+}
+.pmode-bar .mbtn{font-size:.82rem;padding:7px 14px}
+.pmode-bar .mbtn.fam-active{background:linear-gradient(135deg,#10b981,#0d9488);color:#fff;box-shadow:0 4px 14px rgba(16,185,129,.35)}
+
+.uacts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
 .btn{
   cursor:pointer;border:1px solid var(--bd);background:var(--card);color:#fff;
-  padding:11px 18px;border-radius:12px;font-size:.9rem;font-weight:700;
-  display:inline-flex;align-items:center;gap:7px;transition:.18s
+  padding:11px 20px;border-radius:12px;font-size:.9rem;font-weight:700;
+  display:inline-flex;align-items:center;gap:8px;transition:.18s
 }
-.btn:hover{transform:translateY(-1px)}
+.btn:hover{transform:translateY(-1.5px);filter:brightness(1.08)}
 .btn:active{transform:scale(.97)}
-.btn-g{background:linear-gradient(135deg,#10b981,#059669);border-color:#10b981}
-.btn-b{background:linear-gradient(135deg,#3b82f6,#2563eb);border-color:#3b82f6}
-.mopt{margin-top:14px;font-size:.78rem;color:var(--mu);display:flex;justify-content:center;align-items:center;gap:6px;cursor:pointer}
+.btn-g{background:linear-gradient(135deg,#10b981,#0d9488);border-color:rgba(52,211,153,.5);box-shadow:0 6px 20px rgba(16,185,129,.28)}
+.btn-b{background:linear-gradient(135deg,#0ea5e9,#4f46e5);border-color:rgba(56,189,248,.5);box-shadow:0 6px 20px rgba(14,165,233,.28)}
 
 .pgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
-.pitem{position:relative;width:118px;height:78px;border-radius:10px;overflow:hidden;border:1px solid rgba(99,130,196,.4);background:#000;cursor:pointer}
+.pitem{position:relative;width:110px;height:74px;border-radius:11px;overflow:hidden;border:1px solid rgba(56,189,248,.4);background:#000;cursor:pointer}
 .pitem img{width:100%;height:100%;object-fit:cover}
-.pcrop{position:absolute;bottom:3px;left:3px;background:rgba(15,23,42,.88);color:#93c5fd;border:1px solid rgba(59,130,246,.5);font-size:.66rem;font-weight:700;padding:2px 6px;border-radius:6px}
-.prem{position:absolute;top:3px;right:3px;background:rgba(239,68,68,.92);color:#fff;border:none;width:20px;height:20px;border-radius:50%;cursor:pointer;font-weight:bold;line-height:1}
+.pcrop{position:absolute;bottom:4px;left:4px;background:rgba(6,11,25,.88);color:#7dd3fc;border:1px solid rgba(56,189,248,.45);font-size:.64rem;font-weight:700;padding:2px 6px;border-radius:6px}
+.prem{position:absolute;top:4px;right:4px;background:rgba(239,68,68,.92);color:#fff;border:none;width:20px;height:20px;border-radius:50%;cursor:pointer;font-weight:bold;line-height:1}
 
-.sbar{display:flex;flex-direction:column;gap:9px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(99,130,196,.2)}
+.sbar{display:flex;flex-direction:column;gap:9px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,.16)}
 .srow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .stxt{color:#fcd34d;font-weight:700;font-size:.85rem}
-.pbar{height:4px;width:100%;background:rgba(51,65,85,.6);border-radius:99px;overflow:hidden}
-.pfill{height:100%;width:38%;background:linear-gradient(90deg,#3b82f6,#06b6d4,#10b981);border-radius:99px;animation:loadmove .85s infinite ease-in-out}
+.pbar{height:4px;width:100%;background:rgba(51,65,85,.55);border-radius:99px;overflow:hidden}
+.pfill{height:100%;width:38%;background:linear-gradient(90deg,#0ea5e9,#10b981,#f59e0b);border-radius:99px;animation:loadmove .85s infinite ease-in-out}
 @keyframes loadmove{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
 
+/* Family Jump Tabs & Serial Cards */
+.fam-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.fam-tab{
+  cursor:pointer;border:1px solid rgba(56,189,248,.35);background:rgba(15,23,42,.85);
+  color:#cbd5e1;padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:700;transition:.15s
+}
+.fam-tab.on{background:linear-gradient(135deg,#10b981,#0d9488);border-color:#34d399;color:#fff}
+
+.mcard{border:1px solid rgba(56,189,248,.28);border-radius:16px;overflow:hidden;background:rgba(10,16,32,.76);margin-bottom:12px}
+.mcard-hdr{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  padding:11px 14px;background:linear-gradient(90deg,rgba(14,165,233,.14),rgba(16,185,129,.1));
+  cursor:pointer;user-select:none
+}
+.mcard-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;font-size:.98rem;color:#fff}
+.snum{
+  display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;
+  padding:0 7px;border-radius:8px;background:linear-gradient(135deg,#10b981,#059669);
+  color:#fff;font-size:.82rem;font-weight:800
+}
+.mcard-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:.77rem;color:#93c5fd;font-weight:600;align-items:center}
+.mcard-body{padding:12px;border-top:1px solid rgba(148,163,184,.14)}
+
 .rhdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
-.dbadge{background:rgba(6,182,212,.16);color:#67e8f9;border:1px solid rgba(6,182,212,.4);padding:3px 11px;border-radius:999px;font-weight:700;font-size:.78rem}
+.dbadge{background:rgba(14,165,233,.15);color:#7dd3fc;border:1px solid rgba(56,189,248,.38);padding:3px 12px;border-radius:999px;font-weight:700;font-size:.78rem}
 .flist{display:flex;flex-direction:column;gap:9px}
-.frow{display:grid;grid-template-columns:225px 1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:9px 11px}
-.frow.pri{border-left:4px solid var(--ac);background:rgba(16,32,54,.85)}
-.frow.ens{border-left:4px solid var(--bl);background:rgba(15,27,50,.85)}
-input[type=text],input[type=password],textarea{background:rgba(6,11,24,.88);color:var(--tx);border:1px solid rgba(71,85,105,.65);border-radius:9px;padding:8px 11px;font-size:.94rem;font-family:inherit;max-width:100%}
-input:focus,textarea:focus{outline:2px solid var(--bl);border-color:var(--bl)}
-.fkey{font-weight:700;color:#34d399;font-size:.86rem;background:transparent!important;border:1px dashed transparent!important;padding:4px 6px!important;width:100%}
-.ens .fkey{color:#93c5fd}
+.frow{
+  display:grid;grid-template-columns:225px 1fr auto;gap:10px;align-items:center;
+  background:var(--card);border:1px solid var(--bd);border-radius:13px;padding:10px 12px;transition:.16s
+}
+.frow:hover{border-color:var(--bd-glow)}
+.frow.pri{border-left:4px solid var(--ac);background:linear-gradient(90deg,rgba(16,185,129,.08),rgba(18,27,48,.92) 35%)}
+.frow.ens{border-left:4px solid var(--sky);background:linear-gradient(90deg,rgba(14,165,233,.08),rgba(18,27,48,.92) 35%)}
+input[type=text],input[type=password],textarea{
+  background:rgba(5,9,20,.9);color:var(--tx);border:1px solid rgba(71,85,105,.6);
+  border-radius:9px;padding:8px 11px;font-size:.94rem;font-family:inherit;max-width:100%
+}
+input:focus,textarea:focus{outline:2px solid var(--sky);border-color:var(--sky)}
+.fkey{font-weight:700;color:#6ee7b7;font-size:.86rem;background:transparent!important;border:1px dashed transparent!important;padding:4px 6px!important;width:100%}
+.ens .fkey{color:#7dd3fc}
 .valwrap{width:100%;display:flex;flex-direction:column;gap:5px}
 .fval{width:100%;min-height:38px;overflow:hidden;resize:none;font-size:.96rem;font-weight:600}
-.strip-img{max-width:100%;max-height:46px;object-fit:contain;border-radius:6px;border:1px solid rgba(59,130,246,.45);background:#fff;align-self:flex-start}
-.dmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.74rem;font-weight:600;padding-left:2px}
+.strip-img{max-width:100%;max-height:46px;object-fit:contain;border-radius:7px;border:1px solid rgba(56,189,248,.45);background:#fff;align-self:flex-start}
+.dmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.74rem;font-weight:700;padding-left:2px}
 .dcount{color:#34d399}
 .dcount.warn{color:#fbbf24}
-.dgroup{color:#93c5fd;background:rgba(59,130,246,.14);padding:1px 7px;border-radius:6px;letter-spacing:.4px}
-.cbtn{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;border:none;border-radius:9px;padding:9px 15px;font-size:.85rem;font-weight:700;cursor:pointer;min-width:94px;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.dgroup{color:#bae6fd;background:rgba(14,165,233,.16);padding:2px 8px;border-radius:6px;letter-spacing:.4px}
+.cbtn{
+  background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;border:none;
+  border-radius:9px;padding:9px 15px;font-size:.85rem;font-weight:700;cursor:pointer;
+  min-width:94px;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  box-shadow:0 4px 12px rgba(14,165,233,.22);transition:.15s
+}
+.cbtn:hover{filter:brightness(1.1)}
 .cbtn.ok{background:linear-gradient(135deg,#10b981,#059669)!important}
 
 .raw{margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}
 .raw textarea{width:100%;min-height:105px;margin-top:8px}
 .lclist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
-.lcitem{display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(6,11,24,.88);border:1px solid var(--bd);padding:6px 10px;border-radius:8px;font-size:.85rem;word-break:break-word}
-.arow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.arow input{flex:1;min-width:180px}
+.lcitem{display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(5,9,20,.88);border:1px solid var(--bd);padding:6px 10px;border-radius:8px;font-size:.85rem;word-break:break-word}
+.arow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.arow input[type=password]{flex:1;min-width:180px}
 .hitem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--bd);margin-top:6px;flex-wrap:wrap;font-size:.84rem}
 .sm{color:var(--mu);font-size:.78rem}
 
-.modal{position:fixed;inset:0;background:rgba(3,7,18,.92);backdrop-filter:blur(8px);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px}
-.cbox{position:relative;max-width:96vw;max-height:74vh;overflow:hidden;border:1px solid rgba(59,130,246,.5);border-radius:12px;background:#000;touch-action:none}
+.modal{position:fixed;inset:0;background:rgba(3,7,18,.92);backdrop-filter:blur(10px);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px}
+.cbox{position:relative;max-width:96vw;max-height:74vh;overflow:hidden;border:1px solid rgba(56,189,248,.5);border-radius:12px;background:#000;touch-action:none}
 .cbox canvas{display:block;max-width:96vw;max-height:74vh;cursor:crosshair}
 .macts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(16,185,129,.95);color:#022c22;font-weight:800;font-size:.86rem;padding:8px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.2s;z-index:1000}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:linear-gradient(135deg,#10b981,#0d9488);color:#fff;font-weight:800;font-size:.86rem;padding:9px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.2s;z-index:1000}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .hide{display:none!important}
-footer{text-align:center;color:var(--mu);font-size:.76rem;padding:4px 0 18px}
+footer{text-align:center;color:var(--mu);font-size:.77rem;padding:4px 0 18px}
 @media(max-width:680px){.frow{grid-template-columns:1fr;gap:7px}.cbtn{width:100%;padding:9px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
+    <div class="hdr-bg"></div>
+    <div class="hdr-shade"></div>
     <h1 class="btitle">
       <span class="bicon">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
       </span>
-      <span>আকাশ স্মার্ট স্ক্যানার প্রো</span>
+      <span class="grad">আকাশ স্মার্ট স্ক্যানার প্রো</span>
     </h1>
     <div class="bcredit">✨ Made by আকাশ from Bhararia</div>
     <div class="tools">
       <button id="bAI" class="mbtn active" onclick="setMode('ai')">⚡ Gemini 4 AI</button>
       <button id="bOff" class="mbtn" onclick="setMode('offline')">📴 অফলাইন</button>
-      <button class="mbtn pill" onclick="goApi()">⚙️ API সেটআপ</button>
+      <button class="mbtn pill" onclick="goApi()">⚙️ API Key</button>
     </div>
   </header>
 
   <div class="panel">
     <div id="dz" class="dz">
-      <div class="utitle">📸 ছবি বা PDF দিন (Ctrl+V পেস্ট) — ম্যাক্রো-জুম স্ক্যান!</div>
-      <div class="usub">অটো বক্স-জুম ইঞ্জিন • ১৭ ডিজিট জন্ম নিবন্ধন ও তারিখ যাচাই</div>
+      <div class="utitle">📸 ছবি বা PDF দিন (Ctrl+V পেস্ট) — অটো স্ক্যান!</div>
+      <div id="modeDesc" class="usub">১টি ছবি দিলেই সাথে সাথেই অটো স্ক্যান হবে</div>
+
+      <!-- 2-Way Mode Switcher: Single vs Family -->
+      <div class="pmode-bar">
+        <button id="pmSingle" class="mbtn active" onclick="setScanType('single')">👤 ১ জন</button>
+        <button id="pmFam" class="mbtn" onclick="setScanType('family')">👨‍👩‍👧‍👦 ফ্যামিলি (একাধিক জন)</button>
+      </div>
+
       <div class="uacts">
         <label class="btn btn-g">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -171,7 +245,6 @@ footer{text-align:center;color:var(--mu);font-size:.76rem;padding:4px 0 18px}
           <input type="file" id="ci" accept="image/*" capture="environment" hidden onchange="onFiles(this.files)"/>
         </label>
       </div>
-      <label class="mopt"><input type="checkbox" id="twoSide"/><span>২টি ছবি আলাদাভাবে (সামনে+পেছনে) তুলে স্ক্যান করব</span></label>
       <div id="pgrid" class="pgrid hide"></div>
     </div>
 
@@ -188,6 +261,25 @@ footer{text-align:center;color:var(--mu);font-size:.76rem;padding:4px 0 18px}
     </div>
   </div>
 
+  <!-- FAMILY SERIAL RESULTS PANEL -->
+  <div id="famPanel" class="panel hide">
+    <div class="rhdr">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <strong style="font-size:1.05rem">👨‍👩‍👧‍👦 ফ্যামিলি তালিকা (সিরিয়াল অনুযায়ী)</strong>
+        <span id="famCountBadge" class="dbadge">০ জন</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="mbtn emerald" id="copyFamBtn" onclick="copyAllFamily()">📑 সবার তথ্য কপি</button>
+        <button class="mbtn pill" onclick="toggleAllFamily()">📂 সব খুলুন/বন্ধ</button>
+        <button class="mbtn pill" onclick="downloadFamilyTxt()">⬇️ সেভ (.txt)</button>
+        <button class="mbtn danger" onclick="clearFamily()">🧹 তালিকা মুছুন</button>
+      </div>
+    </div>
+    <div id="famTabs" class="fam-tabs"></div>
+    <div id="famList"></div>
+  </div>
+
+  <!-- SINGLE PERSON RESULTS PANEL -->
   <div id="rpanel" class="panel hide">
     <div class="rhdr">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
@@ -214,6 +306,7 @@ footer{text-align:center;color:var(--mu);font-size:.76rem;padding:4px 0 18px}
     </div>
   </div>
 
+  <!-- Local History -->
   <div class="panel">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
       <strong style="font-size:.9rem">🕒 পূর্বের স্ক্যান হিস্ট্রি</strong>
@@ -222,12 +315,13 @@ footer{text-align:center;color:var(--mu);font-size:.76rem;padding:4px 0 18px}
     <div id="hlist" class="sm" style="margin-top:6px">এখনও কোনো স্ক্যান সেভ হয়নি।</div>
   </div>
 
+  <!-- Gemini API Key Setup -->
   <div id="apanel" class="panel">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
       <strong style="font-size:.9rem">🔑 Google AI (Gemini 4) API Key সেটআপ</strong>
       <span id="kbadge" class="sm"></span>
     </div>
-    <div class="sm" style="margin-top:3px">Key না থাকলে অটো অফলাইনে চলবে। <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#60a5fa">aistudio.google.com/apikey</a> থেকে ফ্রি Key নিন।</div>
+    <div class="sm" style="margin-top:3px">Key না থাকলে অটো অফলাইনে চলবে। <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#38bdf8">aistudio.google.com/apikey</a> থেকে ফ্রি Key নিন।</div>
     <div class="arow">
       <input type="password" id="kinput" placeholder="আপনার Gemini API Key (AIza...)"/>
       <button class="mbtn active" onclick="saveKey()">💾 সেভ</button>
@@ -251,7 +345,8 @@ footer{text-align:center;color:var(--mu);font-size:.76rem;padding:4px 0 18px}
 
 <script>
 const KS="akash_scanner_gemini_key_v1",HS="akash_scanner_history_v1";
-let mode="ai",imgs=[],fields=[],tessLoaded=false,pdfLoaded=false;
+let mode="ai",scanType="single",imgs=[],fields=[],familyMembers=[],activeFamIdx=0,allFamOpen=false;
+let tessLoaded=false,pdfLoaded=false;
 let cropIdx=0,cropImgObj=null,cropRect=null,dragStart=null,scaleRatio=1,lastBrnStrip="",lastDobStrip="";
 const $=id=>document.getElementById(id);
 
@@ -263,6 +358,16 @@ window.addEventListener("DOMContentLoaded",()=>{
 });
 
 function setMode(m){mode=m;$("bAI").classList.toggle("active",m==="ai");$("bOff").classList.toggle("active",m==="offline")}
+
+function setScanType(st){
+  scanType=st;
+  $("pmSingle").className="mbtn"+(st==="single"?" active":"");
+  $("pmFam").className="mbtn"+(st==="family"?" fam-active":"");
+  $("modeDesc").textContent=st==="single"
+    ?"১টি ছবি দিলেই সাথে সাথেই অটো স্ক্যান হবে"
+    :"একসাথে ৫–১০ জন ফ্যামিলি মেম্বারের ছবি দিন বা তুলুন — সিরিয়াল অনুযায়ী সাজবে!";
+}
+
 function goApi(){$("apanel").scrollIntoView({behavior:"smooth"});$("kinput").focus()}
 function saveKey(){const v=$("kinput").value.trim();if(!v)return alert("API Key লিখুন।");localStorage.setItem(KS,v);$("kbadge").textContent="✅ Key সেভ হয়েছে!";toast("API Key সেভ হয়েছে!")}
 function delKey(){localStorage.removeItem(KS);$("kinput").value="";$("kbadge").textContent="⚠️ Key মুছে ফেলা হয়েছে"}
@@ -281,17 +386,22 @@ function setupDnD(){
 }
 
 async function onFiles(fl){
-  const two=$("twoSide").checked;
-  if(!two)imgs=[];
+  const batch=[];
   setLoad(true,"🖼️ ছবি প্রস্তুত হচ্ছে...");
   for(const f of fl){
-    if(f.type==="application/pdf"||/\.pdf$/i.test(f.name))imgs.push(...(await pdfToImgs(f)));
-    else if(f.type.startsWith("image/"))imgs.push(await prepImg(f));
+    if(f.type==="application/pdf"||/\.pdf$/i.test(f.name))batch.push(...(await pdfToImgs(f)));
+    else if(f.type.startsWith("image/"))batch.push(await prepImg(f));
   }
-  $("fi").value="";$("ci").value="";rPrev();
-  if(!imgs.length){setLoad(false,"");return}
-  if(!two||imgs.length>=2)await startScan(false);
-  else setLoad(false,"📸 ১ম ছবি নেওয়া হয়েছে! এখন ২য় (পেছনের) ছবি দিন।");
+  $("fi").value="";$("ci").value="";
+  if(!batch.length){setLoad(false,"");return}
+
+  if(scanType==="family"){
+    imgs=[...imgs,...batch];rPrev();
+    await scanFamilyBatch(batch);
+  }else{
+    imgs=[batch[0]];rPrev();
+    await startScan(false);
+  }
 }
 
 function cropToB64(src,sx,sy,sw,sh,maxW,q){
@@ -309,7 +419,6 @@ function cropToB64(src,sx,sy,sw,sh,maxW,q){
 function buildImgEntry(src){
   const W=src.width,H=src.height;
   const full=cropToB64(src,0,0,W,H,1400,.87);
-  // Keep up to 3200px offscreen canvas in memory for true macro-cropping of tiny digits
   let rw=W,rh=H;
   if(rw>3200||rh>3200){
     if(rw>rh){rh=Math.round(rh*(3200/rw));rw=3200}
@@ -323,11 +432,7 @@ function buildImgEntry(src){
 function prepImg(f){
   return new Promise(res=>{
     const r=new FileReader();
-    r.onload=e=>{
-      const im=new Image();
-      im.onload=()=>res(buildImgEntry(im));
-      im.src=e.target.result;
-    };
+    r.onload=e=>{const im=new Image();im.onload=()=>res(buildImgEntry(im));im.src=e.target.result};
     r.readAsDataURL(f);
   });
 }
@@ -347,7 +452,7 @@ async function pdfToImgs(file){
   await loadPdfJs();
   const buf=await file.arrayBuffer();
   const pdf=await window.pdfjsLib.getDocument({data:buf}).promise;
-  const out=[],lim=Math.min(pdf.numPages,2);
+  const out=[],lim=Math.min(pdf.numPages,scanType==="family"?10:1);
   for(let p=1;p<=lim;p++){
     const pg=await pdf.getPage(p),vp=pg.getViewport({scale:2.8});
     const c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;
@@ -369,17 +474,14 @@ function rPrev(){
 function rmImg(i){imgs.splice(i,1);rPrev();if(!imgs.length)$("sbar").classList.add("hide")}
 function clrImgs(){imgs=[];lastBrnStrip="";lastDobStrip="";$("fi").value="";$("ci").value="";rPrev();$("sbar").classList.add("hide")}
 
-/* Interactive Crop Modal */
 function openCrop(idx){
   cropIdx=idx;cropRect=null;dragStart=null;
-  const src=imgs[idx].rawCvs;
-  cropImgObj=src;
+  const src=imgs[idx].rawCvs;cropImgObj=src;
   const maxW=Math.min(window.innerWidth*.92,820),maxH=window.innerHeight*.70;
   scaleRatio=Math.min(maxW/src.width,maxH/src.height,1);
   const c=$("ccvs");
   c.width=Math.round(src.width*scaleRatio);c.height=Math.round(src.height*scaleRatio);
-  drawCropCanvas();
-  $("cmod").classList.remove("hide");
+  drawCropCanvas();$("cmod").classList.remove("hide");
 }
 function closeCrop(){$("cmod").classList.add("hide")}
 function resetCropSel(){cropRect=null;drawCropCanvas()}
@@ -420,9 +522,11 @@ async function applyCropAndScan(){
   const sw=Math.round(cropRect.w/scaleRatio),sh=Math.round(cropRect.h/scaleRatio);
   const c=document.createElement("canvas");c.width=sw;c.height=sh;
   c.getContext("2d").drawImage(cropImgObj,sx,sy,sw,sh,0,0,sw,sh);
-  imgs[cropIdx]=buildImgEntry(c);
+  const entry=buildImgEntry(c);
+  imgs[cropIdx]=entry;
   closeCrop();rPrev();
-  await startScan(true);
+  if(scanType==="family")await scanFamilyBatch([entry]);
+  else await startScan(true);
 }
 
 function setLoad(busy,msg){
@@ -475,73 +579,54 @@ function cropBoxFromRaw(rawCvs,box){
   return cropToB64(rawCvs,sx,sy,sw,sh,1500,.95);
 }
 
-async function startScan(deep=false){
-  if(!imgs.length)return;
-  lastBrnStrip="";lastDobStrip="";
-  const t0=performance.now();
-  try{
-    const k=$("kinput").value.trim()||localStorage.getItem(KS);
-    if(mode==="ai"&&k)await runAI(k,t0,deep);
-    else await runOff(t0);
-  }catch(e){console.error(e);setLoad(false,"❌ সমস্যা: "+(e.message||e))}
-}
+const FAST_MODELS=[
+  {id:"gemini-4-hydrogen",lvl:"low",ultra:false},
+  {id:"gemini-3.8-flash",lvl:"low",ultra:false},
+  {id:"gemini-3.5-flash-lite",lvl:"low",ultra:false},
+  {id:"gemini-2.5-flash-lite",lvl:"budget0",ultra:false}
+];
+const DEEP_MODELS=[
+  {id:"gemini-4-hydrogen",lvl:"medium",ultra:true},
+  {id:"gemini-3.8-flash",lvl:"low",ultra:true},
+  {id:"gemini-3.5-flash-lite",lvl:"low",ultra:false}
+];
 
-async function runAI(key,t0,deep){
-  setLoad(true,"⚡ ধাপ ১/২: তথ্য ও লোকেশন পড়া হচ্ছে...");
-  const p1Prompt=`বাংলাদেশি জন্ম নিবন্ধন সনদ ও NID-এর নিখুঁত OCR করুন।
+const P1_PROMPT=`বাংলাদেশি জন্ম নিবন্ধন সনদ ও NID-এর নিখুঁত OCR করুন।
 1. ইংরেজি নামের বানান (name_en, father_name_en, mother_name_en): ছবিতে ইংরেজি থাকলে হুবহু; শুধু বাংলা থাকলে প্রচলিত বাংলাদেশি ইংরেজি বানান (Md., Mst., Akter, Hossain, Rahman, Molla, Khatun, Begum) দিন। ইংরেজি থাকলে বাংলা নামও (লাইলি, নিলুফা, তাসিন) সঠিকভাবে দিন।
 2. বাংলা অঙ্ক: '8'-এর মতো বদ্ধ দুই-গোল = বাংলা ৪ (=4, কখনোই 8 নয়! ১৪=14, ২০০৪=2004)। খোলা বাঁকা হুক = ৮ (=8)। ৫=5, ৬=6।
 3. জন্ম নিবন্ধন / আইডি নম্বর ("id_raw", "id_number_en") এবং জন্ম তারিখ ("dob_raw", "dob_en" DD/MM/YYYY) দিন।
-4. পাশাপাশি নম্বর ও জন্ম তারিখ ছবির ঠিক কোন জায়গায় আছে তার [ymin, xmin, ymax, xmax] (0-1000 স্কেলে) যথাক্রমে "brn_box" এবং "dob_box" ঘরে দিন (যেমন [290, 220, 345, 790])। একাধিক ছবি থাকলে "brn_img_idx" (0 বা 1) দিন।
+4. পাশাপাশি নম্বর ও জন্ম তারিখ ছবির ঠিক কোন জায়গায় আছে তার [ymin, xmin, ymax, xmax] (0-1000 স্কেলে) যথাক্রমে "brn_box" এবং "dob_box" ঘরে দিন।
 5. "extra_fields"-এ ঠিকানা ও বাকি তথ্য দিন।
-JSON: {"document_type":"","name_bn":"","name_en":"","father_name_bn":"","father_name_en":"","mother_name_bn":"","mother_name_en":"","dob_raw":"","dob_en":"","id_raw":"","id_number_en":"","brn_img_idx":0,"brn_box":[0,0,0,0],"dob_box":[0,0,0,0],"extra_fields":[{"key":"","value":""}]}`;
+JSON: {"document_type":"","name_bn":"","name_en":"","father_name_bn":"","father_name_en":"","mother_name_bn":"","mother_name_en":"","dob_raw":"","dob_en":"","id_raw":"","id_number_en":"","brn_box":[0,0,0,0],"dob_box":[0,0,0,0],"extra_fields":[{"key":"","value":""}]}`;
 
-  const fastModels=[
-    {id:"gemini-4-hydrogen",lvl:"low",ultra:false},
-    {id:"gemini-3.8-flash",lvl:"low",ultra:false},
-    {id:"gemini-3.5-flash-lite",lvl:"low",ultra:false},
-    {id:"gemini-2.5-flash-lite",lvl:"budget0",ultra:false}
-  ];
-  const deepModels=[
-    {id:"gemini-4-hydrogen",lvl:"medium",ultra:true},
-    {id:"gemini-3.8-flash",lvl:"low",ultra:true},
-    {id:"gemini-3.5-flash-lite",lvl:"low",ultra:false}
-  ];
-
-  const p1Parts=[{text:p1Prompt},...imgs.map(i=>({inline_data:{mime_type:i.mt,data:i.b64}}))];
-  const r1=await callGemini(key,p1Parts,deep?deepModels:fastModels,deep?18000:11000);
+async function scanSingleEntryAI(entry,key,deep,prefix,onPass1){
+  const parts=[{text:P1_PROMPT},{inline_data:{mime_type:entry.mt,data:entry.b64}}];
+  const r1=await callGemini(key,parts,deep?DEEP_MODELS:FAST_MODELS,deep?18000:11500);
   const p=JSON.parse(r1.text.replace(/^```json\s*/i,"").replace(/```$/i,"").trim());
 
   let bestDob=pickDob(p.dob_raw,p.dob_en);
   let bestId=pickId(p.id_raw,p.id_number_en);
-
-  // Show Pass 1 results immediately!
   let ff=orderFields({nb:p.name_bn,ne:p.name_en,fb:p.father_name_bn,fe:p.father_name_en,mb:p.mother_name_bn,me:p.mother_name_en,dob:bestDob,id:bestId,ex:p.extra_fields});
   let summary=ff.filter(f=>(f.value||"").trim()).map(f=>`${f.key}: ${f.value}`).join("\n");
-  showRes(p.document_type||"ডকুমেন্ট",ff,summary);
 
-  // Pass 2: Macro-Zoom crop verification from ORIGINAL high-res camera canvas!
-  const imgIdx=Math.min(imgs.length-1,Math.max(0,Number(p.brn_img_idx)||0));
-  const rawCvs=imgs[imgIdx]?.rawCvs;
-  const brnCrop=rawCvs?cropBoxFromRaw(rawCvs,p.brn_box):null;
-  const dobCrop=rawCvs?cropBoxFromRaw(rawCvs,p.dob_box):null;
+  const brnCrop=entry.rawCvs?cropBoxFromRaw(entry.rawCvs,p.brn_box):null;
+  const dobCrop=entry.rawCvs?cropBoxFromRaw(entry.rawCvs,p.dob_box):null;
+  const brnStrip=brnCrop?brnCrop.u:"",dobStrip=dobCrop?dobCrop.u:"";
+
+  if(onPass1)onPass1({docType:p.document_type||"ডকুমেন্ট",fields:ff,summary,brnStrip,dobStrip});
 
   if(brnCrop||dobCrop){
-    if(brnCrop)lastBrnStrip=brnCrop.u;
-    if(dobCrop)lastDobStrip=dobCrop.u;
-    rFields(); // show cropped visual strip immediately
-
-    setLoad(true,"🔍 ধাপ ২/২: নম্বর ও তারিখ ১০x ম্যাক্রো-জুমে যাচাই হচ্ছে...");
+    setLoad(true,`${prefix} 🔍 ১০x ম্যাক্রো-জুমে নম্বর যাচাই হচ্ছে...`);
     try{
       const p2Parts=[{text:`এই জুম করা স্ট্রিপ ছবিগুলো থেকে শুধু নির্ভুল নম্বর ও তারিখ পড়ুন।
-সতর্কতা: প্রতিটি বদ্ধ ঘরের ভেতরের অঙ্ক আলাদাভাবে দেখুন (ঘরের খাড়া দাগ '|' কে ১ ধরবেন না)। বাংলা '৪' দেখতে ইংরেজি '8'-এর মতো বদ্ধ দুই-গোল—বাংলা অঙ্কে সেটি অবশ্যই ৪ (=4), কখনোই 8 নয়! বাংলা '৮' হলো খোলা বাঁকা হুক। ১৭ ডিজিটের জন্ম নিবন্ধন নম্বর বাম থেকে ডানে একটি একটি করে গুনে লিখুন।
+সতর্কতা: বদ্ধ ঘরের খাড়া দাগ '|' কে ১ ধরবেন না। বাংলা '৪' দেখতে ইংরেজি '8'-এর মতো বদ্ধ দুই-গোল—বাংলা অঙ্কে সেটি অবশ্যই ৪ (=4), কখনোই 8 নয়! বাংলা '৮' হলো খোলা বাঁকা হুক। ১৭ ডিজিটের জন্ম নিবন্ধন নম্বর বাম থেকে ডানে একটি একটি করে গুনে লিখুন।
 ${brnCrop?"১ম ছবিতে জন্ম নিবন্ধন / আইডি নম্বর।":""}
 ${dobCrop?(brnCrop?"২য়":"১ম")+" ছবিতে জন্ম তারিখ।":""}
 JSON: {"id_raw":"","id_number_en":"","dob_raw":"","dob_en":""}`}];
       if(brnCrop)p2Parts.push({inline_data:{mime_type:"image/jpeg",data:brnCrop.b64}});
       if(dobCrop)p2Parts.push({inline_data:{mime_type:"image/jpeg",data:dobCrop.b64}});
 
-      const r2=await callGemini(key,p2Parts,fastModels,8500);
+      const r2=await callGemini(key,p2Parts,FAST_MODELS,8500);
       const p2=JSON.parse(r2.text.replace(/^```json\s*/i,"").replace(/```$/i,"").trim());
 
       const zId=pickId(p2.id_raw,p2.id_number_en);
@@ -551,24 +636,161 @@ JSON: {"id_raw":"","id_number_en":"","dob_raw":"","dob_en":""}`}];
 
       ff=orderFields({nb:p.name_bn,ne:p.name_en,fb:p.father_name_bn,fe:p.father_name_en,mb:p.mother_name_bn,me:p.mother_name_en,dob:bestDob,id:bestId,ex:p.extra_fields});
       summary=ff.filter(f=>(f.value||"").trim()).map(f=>`${f.key}: ${f.value}`).join("\n");
-      showRes(p.document_type||"ডকুমেন্ট",ff,summary);
-    }catch(e2){
-      console.warn("Macro verify skipped:",e2);
+    }catch(e2){console.warn("Macro verify skipped:",e2)}
+  }
+  return {docType:p.document_type||"ডকুমেন্ট",fields:ff,summary,brnStrip,dobStrip};
+}
+
+async function startScan(deep=false){
+  if(!imgs.length)return;
+  if(scanType==="family"){
+    familyMembers=[];
+    return await scanFamilyBatch(imgs,deep);
+  }
+  lastBrnStrip="";lastDobStrip="";
+  const t0=performance.now();
+  try{
+    const k=$("kinput").value.trim()||localStorage.getItem(KS);
+    if(mode==="ai"&&k){
+      setLoad(true,"⚡ ধাপ ১/২: তথ্য ও লোকেশন পড়া হচ্ছে...");
+      const res=await scanSingleEntryAI(imgs[0],k,deep,"",r1=>{
+        lastBrnStrip=r1.brnStrip;lastDobStrip=r1.dobStrip;
+        showRes(r1.docType,r1.fields,r1.summary);
+      });
+      lastBrnStrip=res.brnStrip;lastDobStrip=res.dobStrip;
+      showRes(res.docType,res.fields,res.summary);
+      saveHist(res.docType,res.fields,res.summary);
+    }else{
+      const res=await runOffEntry(imgs[0],"১/১");
+      showRes(res.docType,res.fields,res.summary);
+      saveHist(res.docType,res.fields,res.summary);
+    }
+    const sec=((performance.now()-t0)/1000).toFixed(1);
+    setLoad(false,`✅ সম্পন্ন! (${sec} সেকেন্ড)`);
+  }catch(e){console.error(e);setLoad(false,"❌ সমস্যা: "+(e.message||e))}
+}
+
+/* Family Multi-Member Sequential Scanner */
+async function scanFamilyBatch(batch,deep=false){
+  const t0=performance.now();
+  $("rpanel").classList.add("hide");
+  $("famPanel").classList.remove("hide");
+  const k=$("kinput").value.trim()||localStorage.getItem(KS);
+
+  for(let i=0;i<batch.length;i++){
+    const idxNum=familyMembers.length+1;
+    const lbl=`সদস্য ${idxNum} (${i+1}/${batch.length})`;
+    setLoad(true,`👨‍👩‍👧‍👦 ${lbl} স্ক্যান হচ্ছে...`);
+    try{
+      let res;
+      if(mode==="ai"&&k){
+        res=await scanSingleEntryAI(batch[i],k,deep,lbl);
+      }else{
+        res=await runOffEntry(batch[i],`${i+1}/${batch.length}`);
+      }
+      const nmEn=res.fields.find(f=>f.key.includes("২."))?.value||"";
+      const nmBn=res.fields.find(f=>f.key.includes("১."))?.value||"";
+      const title=nmBn||nmEn||`সদস্য ${idxNum}`;
+      const dob=res.fields.find(f=>f.isDob)?.value||"";
+      const idNo=res.fields.find(f=>f.isId)?.value||"";
+      familyMembers.push({
+        id:Date.now()+Math.random(),
+        title,subtitle:nmEn&&nmBn?nmEn:"",dob,idNo,
+        docType:res.docType,fields:res.fields,brnStrip:res.brnStrip,dobStrip:res.dobStrip
+      });
+      activeFamIdx=familyMembers.length-1;
+      renderFamily();
+      saveHist(`ফ্যামিলি #${idxNum}: ${title}`,res.fields,res.summary);
+    }catch(err){
+      console.error(err);
+      toast(`${lbl} স্ক্যান ব্যর্থ: ${err.message}`);
     }
   }
-
   const sec=((performance.now()-t0)/1000).toFixed(1);
-  saveHist(p.document_type||"ডকুমেন্ট",ff,summary);
-  setLoad(false,`✅ সম্পন্ন! (${sec} সেকেন্ড)`);
+  setLoad(false,`✅ ${familyMembers.length} জন সদস্য সিরিয়াল অনুযায়ী সাজানো হয়েছে! (${sec} সেকেন্ড)`);
+  $("famPanel").scrollIntoView({behavior:"smooth"});
 }
 
-function pickDob(raw,en){
-  return /[০-৯]/.test(raw||"")?raw:(en||raw||"");
+function renderFamily(){
+  $("famCountBadge").textContent=`${toBn(familyMembers.length)} জন`;
+  const tabs=$("famTabs"),list=$("famList");
+  tabs.innerHTML="";list.innerHTML="";
+
+  familyMembers.forEach((m,idx)=>{
+    const tb=document.createElement("button");
+    tb.className="fam-tab"+(idx===activeFamIdx?" on":"");
+    tb.textContent=`${toBn(idx+1)}. ${m.title}`;
+    tb.onclick=()=>{activeFamIdx=idx;allFamOpen=false;renderFamily();$("mcard_"+idx)?.scrollIntoView({behavior:"smooth",block:"nearest"})};
+    tabs.appendChild(tb);
+
+    const card=document.createElement("div");card.className="mcard";card.id="mcard_"+idx;
+    const isOpen=allFamOpen||idx===activeFamIdx;
+
+    const hdr=document.createElement("div");hdr.className="mcard-hdr";
+    hdr.onclick=()=>{activeFamIdx=idx;allFamOpen=false;renderFamily()};
+    hdr.innerHTML=`
+      <div class="mcard-title">
+        <span class="snum">${toBn(idx+1)}</span>
+        <span>${esc(m.title)}</span>
+        ${m.subtitle?`<span class="sm">(${esc(m.subtitle)})</span>`:""}
+      </div>
+      <div class="mcard-meta">
+        ${m.dob?`<span>📅 ${esc(m.dob)}</span>`:""}
+        ${m.idNo?`<span>🪪 ${esc(m.idNo)}</span>`:""}
+        <button class="mbtn pill" onclick="event.stopPropagation();copyOneMember(${idx},this)">📑 কপি</button>
+      </div>
+    `;
+    card.appendChild(hdr);
+
+    if(isOpen){
+      const body=document.createElement("div");body.className="mcard-body";
+      const fl=document.createElement("div");fl.className="flist";
+      m.fields.forEach((it,fi)=>{
+        const r=document.createElement("div");r.className="frow"+(it.rt?" "+it.rt:"");
+        const k=document.createElement("input");k.type="text";k.className="fkey";k.value=it.key;k.oninput=e=>m.fields[fi].key=e.target.value;
+        const vw=document.createElement("div");vw.className="valwrap";
+        if(it.isId&&m.brnStrip){const si=document.createElement("img");si.src=m.brnStrip;si.className="strip-img";vw.appendChild(si)}
+        if(it.isDob&&m.dobStrip){const sd=document.createElement("img");sd.src=m.dobStrip;sd.className="strip-img";vw.appendChild(sd)}
+        const v=document.createElement("textarea");v.className="fval";v.rows=1;v.value=it.value||"";
+        let dc=null,grp=null;
+        if(it.isId){
+          const meta=document.createElement("div");meta.className="dmeta";
+          dc=document.createElement("span");grp=document.createElement("span");grp.className="dgroup hide";
+          meta.append(dc,grp);updateDigitInfo(dc,grp,v.value);
+          vw.append(v,meta);
+        }else vw.appendChild(v);
+        v.oninput=e=>{m.fields[fi].value=e.target.value;autoH(v);if(dc)updateDigitInfo(dc,grp,e.target.value)};
+        const b=document.createElement("button");b.className="cbtn";b.textContent="📋 Copy";b.onclick=()=>cp(v.value,b);
+        r.append(k,vw,b);fl.appendChild(r);
+        requestAnimationFrame(()=>autoH(v));
+      });
+      body.appendChild(fl);
+      card.appendChild(body);
+    }
+    list.appendChild(card);
+  });
 }
 
+function toggleAllFamily(){allFamOpen=!allFamOpen;renderFamily()}
+function clearFamily(){familyMembers=[];$("famPanel").classList.add("hide");clrImgs()}
+function copyOneMember(idx,btn){
+  const m=familyMembers[idx];if(!m)return;
+  const txt=`=== ${idx+1}. ${m.title} ===\n`+m.fields.filter(f=>(f.value||"").trim()).map(f=>`${f.key}: ${f.value}`).join("\n");
+  cp(txt,btn);
+}
+function formatAllFamilyText(){
+  return familyMembers.map((m,i)=>`=== ${i+1}. ${m.title} (${m.docType}) ===\n`+m.fields.filter(f=>(f.value||"").trim()).map(f=>`${f.key}: ${f.value}`).join("\n")).join("\n\n");
+}
+function copyAllFamily(){cp(formatAllFamilyText(),$("copyFamBtn"))}
+function downloadFamilyTxt(){
+  const blob=new Blob([formatAllFamilyText()],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=`family_scan_${familyMembers.length}.txt`;a.click();URL.revokeObjectURL(a.href);
+}
+
+function pickDob(raw,en){return /[০-৯]/.test(raw||"")?raw:(en||raw||"")}
 function pickId(raw,en){
-  const r=toEn(raw||"").replace(/\D/g,"");
-  const e=toEn(en||"").replace(/\D/g,"");
+  const r=toEn(raw||"").replace(/\D/g,""),e=toEn(en||"").replace(/\D/g,"");
   if(e.length===17&&r.length!==17)return e;
   if(r.length===17&&e.length!==17)return r;
   if(/[০-৯]/.test(raw||"")&&r.length>=e.length)return r;
@@ -586,23 +808,17 @@ function loadTess(){
   });
 }
 
-async function runOff(t0){
-  setLoad(true,"📴 অফলাইন স্ক্যান হচ্ছে...");
+async function runOffEntry(entry,lbl){
+  setLoad(true,`📴 অফলাইন স্ক্যান (${lbl})...`);
   await loadTess();
-  let raw="";
-  for(let i=0;i<imgs.length;i++){
-    const r=await Tesseract.recognize(imgs[i].u,"ben+eng",{logger:m=>{if(m.status==="recognizing text")setLoad(true,`📴 পড়া হচ্ছে (${i+1}): ${Math.round(m.progress*100)}%`)}});
-    let txt=r.data.text||"";
-    if(/[\u0980-\u09FF]{6,}/.test(txt)&&/জন্ম|নিবন্ধন|নাম|পিতা|মাতা/.test(txt)){
-      const rb=await Tesseract.recognize(imgs[i].u,"ben");
-      if((rb.data.text||"").length>20)txt=rb.data.text;
-    }
-    raw+=(i?"\n---\n":"")+txt;
+  const r=await Tesseract.recognize(entry.u,"ben+eng",{logger:m=>{if(m.status==="recognizing text")setLoad(true,`📴 পড়া হচ্ছে (${lbl}): ${Math.round(m.progress*100)}%`)}});
+  let txt=r.data.text||"";
+  if(/[\u0980-\u09FF]{6,}/.test(txt)&&/জন্ম|নিবন্ধন|নাম|পিতা|মাতা/.test(txt)){
+    const rb=await Tesseract.recognize(entry.u,"ben");
+    if((rb.data.text||"").length>20)txt=rb.data.text;
   }
-  const ex=parseOff(raw),ff=orderFields(ex),dt=ex.bc?"জন্ম নিবন্ধন (অফলাইন)":"ডকুমেন্ট (অফলাইন)";
-  const sec=((performance.now()-t0)/1000).toFixed(1);
-  showRes(dt,ff,raw.trim());saveHist(dt,ff,raw.trim());
-  setLoad(false,`✅ অফলাইন সম্পন্ন! (${sec} সেকেন্ড)`);
+  const ex=parseOff(txt),ff=orderFields(ex),dt=ex.bc?"জন্ম নিবন্ধন (অফলাইন)":"ডকুমেন্ট (অফলাইন)";
+  return {docType:dt,fields:ff,summary:txt.trim(),brnStrip:"",dobStrip:""};
 }
 
 function parseOff(raw){
@@ -658,6 +874,7 @@ function orderFields({nb,ne,fb,fe,mb,me,dob,id,ex}){
 
 const pad=n=>String(n).padStart(2,"0");
 const toEn=s=>String(s||"").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d));
+const toBn=s=>String(s||"").replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 
 function fmtDate(s){
   if(!s)return"";
@@ -722,6 +939,7 @@ function calcAge(d){
 }
 
 function showRes(dt,fs,raw){
+  $("famPanel").classList.add("hide");
   fields=fs.map(x=>({...x}));$("dbadge").textContent=dt;$("rawTa").value=raw;
   $("rpanel").classList.remove("hide");rFields();rLines(raw);
   $("rpanel").scrollIntoView({behavior:"smooth"});
@@ -755,24 +973,16 @@ function rFields(){
     const vw=document.createElement("div");vw.className="valwrap";
     const v=document.createElement("textarea");v.className="fval";v.rows=1;v.value=it.value||"";
 
-    if(it.isId&&lastBrnStrip){
-      const si=document.createElement("img");si.src=lastBrnStrip;si.className="strip-img";si.title="মূল ছবির নম্বর";
-      vw.appendChild(si);
-    }
-    if(it.isDob&&lastDobStrip){
-      const sd=document.createElement("img");sd.src=lastDobStrip;sd.className="strip-img";sd.title="মূল ছবির জন্ম তারিখ";
-      vw.appendChild(sd);
-    }
+    if(it.isId&&lastBrnStrip){const si=document.createElement("img");si.src=lastBrnStrip;si.className="strip-img";vw.appendChild(si)}
+    if(it.isDob&&lastDobStrip){const sd=document.createElement("img");sd.src=lastDobStrip;sd.className="strip-img";vw.appendChild(sd)}
 
     let dc=null,grp=null;
     if(it.isId){
       const meta=document.createElement("div");meta.className="dmeta";
       dc=document.createElement("span");grp=document.createElement("span");grp.className="dgroup hide";
       meta.append(dc,grp);updateDigitInfo(dc,grp,v.value);
-      vw.appendChild(v);vw.appendChild(meta);
-    }else{
-      vw.appendChild(v);
-    }
+      vw.append(v,meta);
+    }else vw.appendChild(v);
     v.oninput=e=>{fields[i].value=e.target.value;autoH(v);if(dc)updateDigitInfo(dc,grp,e.target.value)};
     const b=document.createElement("button");b.className="cbtn";b.textContent="📋 Copy";b.onclick=()=>cp(v.value,b);
     r.append(k,vw,b);l.appendChild(r);
