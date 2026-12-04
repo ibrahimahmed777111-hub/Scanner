@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>আকাশ স্মার্ট স্ক্যানার প্রো — Made by আকাশ from Bhararia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#040814;--glass:rgba(13,21,40,.80);--card:rgba(20,30,54,.86);
+  --bd:rgba(99,130,196,.25);--tx:#f8fafc;--mu:#94a3b8;
+  --ac:#10b981;--bl:#3b82f6;--cy:#06b6d4
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;padding:0;overflow-x:hidden;min-height:100vh;color:var(--tx);
+  font-family:"Hind Siliguri","Plus Jakarta Sans",system-ui,sans-serif;line-height:1.45;
+  background:
+    radial-gradient(650px circle at 15% 0%,rgba(37,99,235,.22),transparent 55%),
+    radial-gradient(550px circle at 85% 10%,rgba(16,185,129,.16),transparent 50%),
+    #040814;
+}
+.wrap{max-width:940px;margin:0 auto;padding:12px}
+header{
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;
+  background:linear-gradient(155deg,rgba(19,34,74,.88),rgba(10,17,36,.92));
+  backdrop-filter:blur(14px);border:1px solid rgba(59,130,246,.42);
+  box-shadow:0 12px 36px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);
+  border-radius:20px;padding:16px 14px;margin-bottom:14px
+}
+.btitle{
+  margin:0;font-size:clamp(1.15rem,4.5vw,1.6rem);font-weight:800;
+  background:linear-gradient(95deg,#fff,#93c5fd 50%,#34d399);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  display:flex;align-items:center;justify-content:center;gap:8px
+}
+.bicon{
+  display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;
+  border-radius:10px;background:linear-gradient(135deg,#3b82f6,#10b981);color:#fff;
+  -webkit-text-fill-color:initial
+}
+.bcredit{
+  font-size:.78rem;font-weight:700;color:#a7f3d0;
+  background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.32);
+  padding:4px 14px;border-radius:999px
+}
+.tools{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:5px;
+  background:rgba(5,10,22,.7);border:1px solid var(--bd);padding:4px;border-radius:12px
+}
+.mbtn{
+  cursor:pointer;border:1px solid transparent;background:transparent;color:var(--mu);
+  padding:7px 12px;border-radius:9px;font-size:.78rem;font-weight:700;
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:.18s
+}
+.mbtn:hover{color:#fff;background:rgba(255,255,255,.06)}
+.mbtn.active{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;box-shadow:0 3px 12px rgba(37,99,235,.4)}
+.mbtn.pill{border-color:rgba(148,163,184,.24);color:#cbd5e1;background:rgba(30,41,59,.65)}
+.mbtn.emerald{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+
+.panel{
+  background:var(--glass);backdrop-filter:blur(12px);
+  border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:14px;
+  box-shadow:0 8px 28px rgba(0,0,0,.3)
+}
+.dz{
+  border:2px dashed rgba(59,130,246,.55);border-radius:14px;padding:22px 14px;text-align:center;
+  background:radial-gradient(circle at center,rgba(30,58,138,.22),rgba(8,14,30,.65));transition:.2s
+}
+.dz.over{border-color:var(--ac);background:rgba(16,185,129,.12)}
+.utitle{font-size:1.06rem;font-weight:800;color:#fff}
+.usub{font-size:.8rem;color:#6ee7b7;margin-top:4px}
+.uacts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+.btn{
+  cursor:pointer;border:1px solid var(--bd);background:var(--card);color:#fff;
+  padding:11px 18px;border-radius:12px;font-size:.9rem;font-weight:700;
+  display:inline-flex;align-items:center;gap:7px;transition:.18s
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn-g{background:linear-gradient(135deg,#10b981,#059669);border-color:#10b981}
+.btn-b{background:linear-gradient(135deg,#3b82f6,#2563eb);border-color:#3b82f6}
+.mopt{margin-top:14px;font-size:.78rem;color:var(--mu);display:flex;justify-content:center;align-items:center;gap:6px;cursor:pointer}
+
+.pgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.pitem{position:relative;width:118px;height:78px;border-radius:10px;overflow:hidden;border:1px solid rgba(99,130,196,.4);background:#000;cursor:pointer}
+.pitem img{width:100%;height:100%;object-fit:cover}
+.pcrop{position:absolute;bottom:3px;left:3px;background:rgba(15,23,42,.88);color:#93c5fd;border:1px solid rgba(59,130,246,.5);font-size:.66rem;font-weight:700;padding:2px 6px;border-radius:6px}
+.prem{position:absolute;top:3px;right:3px;background:rgba(239,68,68,.92);color:#fff;border:none;width:20px;height:20px;border-radius:50%;cursor:pointer;font-weight:bold;line-height:1}
+
+.sbar{display:flex;flex-direction:column;gap:9px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(99,130,196,.2)}
+.srow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.stxt{color:#fcd34d;font-weight:700;font-size:.85rem}
+.pbar{height:4px;width:100%;background:rgba(51,65,85,.6);border-radius:99px;overflow:hidden}
+.pfill{height:100%;width:38%;background:linear-gradient(90deg,#3b82f6,#06b6d4,#10b981);border-radius:99px;animation:loadmove .85s infinite ease-in-out}
+@keyframes loadmove{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
+
+.rhdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.dbadge{background:rgba(6,182,212,.16);color:#67e8f9;border:1px solid rgba(6,182,212,.4);padding:3px 11px;border-radius:999px;font-weight:700;font-size:.78rem}
+.flist{display:flex;flex-direction:column;gap:9px}
+.frow{display:grid;grid-template-columns:225px 1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:9px 11px}
+.frow.pri{border-left:4px solid var(--ac);background:rgba(16,32,54,.85)}
+.frow.ens{border-left:4px solid var(--bl);background:rgba(15,27,50,.85)}
+input[type=text],input[type=password],textarea{background:rgba(6,11,24,.88);color:var(--tx);border:1px solid rgba(71,85,105,.65);border-radius:9px;padding:8px 11px;font-size:.94rem;font-family:inherit;max-width:100%}
+input:focus,textarea:focus{outline:2px solid var(--bl);border-color:var(--bl)}
+.fkey{font-weight:700;color:#34d399;font-size:.86rem;background:transparent!important;border:1px dashed transparent!important;padding:4px 6px!important;width:100%}
+.ens .fkey{color:#93c5fd}
+.valwrap{width:100%;display:flex;flex-direction:column;gap:5px}
+.fval{width:100%;min-height:38px;overflow:hidden;resize:none;font-size:.96rem;font-weight:600}
+.strip-img{max-width:100%;max-height:46px;object-fit:contain;border-radius:6px;border:1px solid rgba(59,130,246,.45);background:#fff;align-self:flex-start}
+.dmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.74rem;font-weight:600;padding-left:2px}
+.dcount{color:#34d399}
+.dcount.warn{color:#fbbf24}
+.dgroup{color:#93c5fd;background:rgba(59,130,246,.14);padding:1px 7px;border-radius:6px;letter-spacing:.4px}
+.cbtn{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;border:none;border-radius:9px;padding:9px 15px;font-size:.85rem;font-weight:700;cursor:pointer;min-width:94px;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.cbtn.ok{background:linear-gradient(135deg,#10b981,#059669)!important}
+
+.raw{margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}
+.raw textarea{width:100%;min-height:105px;margin-top:8px}
+.lclist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.lcitem{display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(6,11,24,.88);border:1px solid var(--bd);padding:6px 10px;border-radius:8px;font-size:.85rem;word-break:break-word}
+.arow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.arow input{flex:1;min-width:180px}
+.hitem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--bd);margin-top:6px;flex-wrap:wrap;font-size:.84rem}
+.sm{color:var(--mu);font-size:.78rem}
+
+.modal{position:fixed;inset:0;background:rgba(3,7,18,.92);backdrop-filter:blur(8px);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px}
+.cbox{position:relative;max-width:96vw;max-height:74vh;overflow:hidden;border:1px solid rgba(59,130,246,.5);border-radius:12px;background:#000;touch-action:none}
+.cbox canvas{display:block;max-width:96vw;max-height:74vh;cursor:crosshair}
+.macts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(16,185,129,.95);color:#022c22;font-weight:800;font-size:.86rem;padding:8px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.2s;z-index:1000}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hide{display:none!important}
+footer{text-align:center;color:var(--mu);font-size:.76rem;padding:4px 0 18px}
+@media(max-width:680px){.frow{grid-template-columns:1fr;gap:7px}.cbtn{width:100%;padding:9px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="btitle">
+      <span class="bicon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+      </span>
+      <span>আকাশ স্মার্ট স্ক্যানার প্রো</span>
+    </h1>
+    <div class="bcredit">✨ Made by আকাশ from Bhararia</div>
+    <div class="tools">
+      <button id="bAI" class="mbtn active" onclick="setMode('ai')">⚡ Gemini 4 AI</button>
+      <button id="bOff" class="mbtn" onclick="setMode('offline')">📴 অফলাইন</button>
+      <button class="mbtn pill" onclick="goApi()">⚙️ API সেটআপ</button>
+    </div>
+  </header>
+
+  <div class="panel">
+    <div id="dz" class="dz">
+      <div class="utitle">📸 ছবি বা PDF দিন (Ctrl+V পেস্ট) — ম্যাক্রো-জুম স্ক্যান!</div>
+      <div class="usub">অটো বক্স-জুম ইঞ্জিন • ১৭ ডিজিট জন্ম নিবন্ধন ও তারিখ যাচাই</div>
+      <div class="uacts">
+        <label class="btn btn-g">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          ছবি / PDF আপলোড
+          <input type="file" id="fi" accept="image/*,.pdf,application/pdf" multiple hidden onchange="onFiles(this.files)"/>
+        </label>
+        <label class="btn btn-b">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          ক্যামেরা
+          <input type="file" id="ci" accept="image/*" capture="environment" hidden onchange="onFiles(this.files)"/>
+        </label>
+      </div>
+      <label class="mopt"><input type="checkbox" id="twoSide"/><span>২টি ছবি আলাদাভাবে (সামনে+পেছনে) তুলে স্ক্যান করব</span></label>
+      <div id="pgrid" class="pgrid hide"></div>
+    </div>
+
+    <div id="sbar" class="sbar hide">
+      <div id="pbar" class="pbar hide"><div class="pfill"></div></div>
+      <div class="srow">
+        <div id="stxt" class="stxt"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button id="sbtn" class="mbtn active" onclick="startScan(false)">⚡ ফাস্ট স্ক্যান</button>
+          <button id="dbtn" class="mbtn pill" onclick="startScan(true)">🎯 ডিপ স্ক্যান</button>
+          <button class="mbtn pill" onclick="clrImgs()">🧹 ক্লিয়ার</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="rpanel" class="panel hide">
+    <div class="rhdr">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <strong style="font-size:1.04rem">📋 সাজানো তথ্য</strong>
+        <span id="dbadge" class="dbadge">ডকুমেন্ট</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="mbtn active" id="callBtn" onclick="copyAll()">📑 সব কপি</button>
+        <button class="mbtn pill" onclick="downloadTxt()">⬇️ সেভ (.txt)</button>
+        <button class="mbtn pill" onclick="addField()">➕ ঘর যোগ</button>
+      </div>
+    </div>
+    <div id="flist" class="flist"></div>
+    <div class="raw">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+        <strong style="font-size:.88rem">📝 সম্পূর্ণ সারসংক্ষেপ</strong>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="mbtn pill" onclick="tgLine()">📃 লাইন বাই লাইন</button>
+          <button class="mbtn pill" id="crawBtn" onclick="copyRaw()">📋 পুরো টেক্সট কপি</button>
+        </div>
+      </div>
+      <textarea id="rawTa" placeholder="সব তথ্য এখানে একসাথে দেখা যাবে..."></textarea>
+      <div id="lclist" class="lclist hide"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <strong style="font-size:.9rem">🕒 পূর্বের স্ক্যান হিস্ট্রি</strong>
+      <button class="mbtn pill" onclick="clrHist()">🗑️ মুছুন</button>
+    </div>
+    <div id="hlist" class="sm" style="margin-top:6px">এখনও কোনো স্ক্যান সেভ হয়নি।</div>
+  </div>
+
+  <div id="apanel" class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+      <strong style="font-size:.9rem">🔑 Google AI (Gemini 4) API Key সেটআপ</strong>
+      <span id="kbadge" class="sm"></span>
+    </div>
+    <div class="sm" style="margin-top:3px">Key না থাকলে অটো অফলাইনে চলবে। <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#60a5fa">aistudio.google.com/apikey</a> থেকে ফ্রি Key নিন।</div>
+    <div class="arow">
+      <input type="password" id="kinput" placeholder="আপনার Gemini API Key (AIza...)"/>
+      <button class="mbtn active" onclick="saveKey()">💾 সেভ</button>
+      <button class="mbtn pill" onclick="delKey()">🗑️ মুছুন</button>
+    </div>
+  </div>
+  <footer>Made by আকাশ from Bhararia • ভাড়ারিয়া, মানিকগঞ্জ সদর • ১০০% প্রাইভেট স্ক্যানার</footer>
+</div>
+
+<div id="cmod" class="modal hide">
+  <div class="sm" style="color:#e2e8f0;font-weight:700">✂️ শুধু নম্বর বা কার্ডের অংশটুকু টেনে সিলেক্ট করে স্ক্যান করুন</div>
+  <div class="cbox"><canvas id="ccvs"></canvas></div>
+  <div class="macts">
+    <button class="mbtn emerald" onclick="applyCropAndScan()">✅ এই অংশটি স্ক্যান করুন</button>
+    <button class="mbtn pill" onclick="resetCropSel()">🔄 সিলেকশন মুছুন</button>
+    <button class="mbtn pill" onclick="closeCrop()">❌ বন্ধ</button>
+  </div>
+</div>
+
+<div id="toast" class="toast">✅ কপি হয়েছে!</div>
+
+<script>
+const KS="akash_scanner_gemini_key_v1",HS="akash_scanner_history_v1";
+let mode="ai",imgs=[],fields=[],tessLoaded=false,pdfLoaded=false;
+let cropIdx=0,cropImgObj=null,cropRect=null,dragStart=null,scaleRatio=1,lastBrnStrip="",lastDobStrip="";
+const $=id=>document.getElementById(id);
+
+window.addEventListener("DOMContentLoaded",()=>{
+  const k=localStorage.getItem(KS)||"";
+  $("kinput").value=k;
+  $("kbadge").textContent=k?"✅ Key সেভ করা আছে":"⚠️ Key নেই (অফলাইন অটো চলবে)";
+  rHist();setupDnD();setupCropCanvas();
+});
+
+function setMode(m){mode=m;$("bAI").classList.toggle("active",m==="ai");$("bOff").classList.toggle("active",m==="offline")}
+function goApi(){$("apanel").scrollIntoView({behavior:"smooth"});$("kinput").focus()}
+function saveKey(){const v=$("kinput").value.trim();if(!v)return alert("API Key লিখুন।");localStorage.setItem(KS,v);$("kbadge").textContent="✅ Key সেভ হয়েছে!";toast("API Key সেভ হয়েছে!")}
+function delKey(){localStorage.removeItem(KS);$("kinput").value="";$("kbadge").textContent="⚠️ Key মুছে ফেলা হয়েছে"}
+
+function toast(msg){
+  const t=$("toast");t.textContent="✅ "+msg;t.classList.add("show");
+  clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove("show"),1600);
+}
+
+function setupDnD(){
+  const d=$("dz");
+  d.addEventListener("dragover",e=>{e.preventDefault();d.classList.add("over")});
+  d.addEventListener("dragleave",()=>d.classList.remove("over"));
+  d.addEventListener("drop",e=>{e.preventDefault();d.classList.remove("over");if(e.dataTransfer.files?.length)onFiles(e.dataTransfer.files)});
+  window.addEventListener("paste",e=>{const fs=[];for(const it of(e.clipboardData?.items||[]))if(it.type.startsWith("image/")){const f=it.getAsFile();if(f)fs.push(f)}if(fs.length)onFiles(fs)});
+}
+
+async function onFiles(fl){
+  const two=$("twoSide").checked;
+  if(!two)imgs=[];
+  setLoad(true,"🖼️ ছবি প্রস্তুত হচ্ছে...");
+  for(const f of fl){
+    if(f.type==="application/pdf"||/\.pdf$/i.test(f.name))imgs.push(...(await pdfToImgs(f)));
+    else if(f.type.startsWith("image/"))imgs.push(await prepImg(f));
+  }
+  $("fi").value="";$("ci").value="";rPrev();
+  if(!imgs.length){setLoad(false,"");return}
+  if(!two||imgs.length>=2)await startScan(false);
+  else setLoad(false,"📸 ১ম ছবি নেওয়া হয়েছে! এখন ২য় (পেছনের) ছবি দিন।");
+}
+
+function cropToB64(src,sx,sy,sw,sh,maxW,q){
+  let dw=sw,dh=sh;
+  if(dw>maxW||dh>maxW){
+    if(dw>dh){dh=Math.round(dh*(maxW/dw));dw=maxW}
+    else{dw=Math.round(dw*(maxW/dh));dh=maxW}
+  }
+  const c=document.createElement("canvas");c.width=dw;c.height=dh;
+  c.getContext("2d").drawImage(src,sx,sy,sw,sh,0,0,dw,dh);
+  const u=c.toDataURL("image/jpeg",q);
+  return {u,b64:u.split(",")[1]};
+}
+
+function buildImgEntry(src){
+  const W=src.width,H=src.height;
+  const full=cropToB64(src,0,0,W,H,1400,.87);
+  // Keep up to 3200px offscreen canvas in memory for true macro-cropping of tiny digits
+  let rw=W,rh=H;
+  if(rw>3200||rh>3200){
+    if(rw>rh){rh=Math.round(rh*(3200/rw));rw=3200}
+    else{rw=Math.round(rw*(3200/rh));rh=3200}
+  }
+  const rawCvs=document.createElement("canvas");rawCvs.width=rw;rawCvs.height=rh;
+  rawCvs.getContext("2d").drawImage(src,0,0,rw,rh);
+  return {u:full.u,b64:full.b64,rawCvs,mt:"image/jpeg"};
+}
+
+function prepImg(f){
+  return new Promise(res=>{
+    const r=new FileReader();
+    r.onload=e=>{
+      const im=new Image();
+      im.onload=()=>res(buildImgEntry(im));
+      im.src=e.target.result;
+    };
+    r.readAsDataURL(f);
+  });
+}
+
+function loadPdfJs(){
+  if(pdfLoaded||window.pdfjsLib)return Promise.resolve();
+  return new Promise((res,rej)=>{
+    const s=document.createElement("script");
+    s.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+    s.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";pdfLoaded=true;res()};
+    s.onerror=()=>rej(new Error("PDF ইঞ্জিন লোড হয়নি"));
+    document.head.appendChild(s);
+  });
+}
+
+async function pdfToImgs(file){
+  await loadPdfJs();
+  const buf=await file.arrayBuffer();
+  const pdf=await window.pdfjsLib.getDocument({data:buf}).promise;
+  const out=[],lim=Math.min(pdf.numPages,2);
+  for(let p=1;p<=lim;p++){
+    const pg=await pdf.getPage(p),vp=pg.getViewport({scale:2.8});
+    const c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;
+    await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;
+    out.push(buildImgEntry(c));
+  }
+  return out;
+}
+
+function rPrev(){
+  const g=$("pgrid");g.innerHTML="";g.classList.toggle("hide",!imgs.length);
+  imgs.forEach((im,i)=>{
+    const d=document.createElement("div");d.className="pitem";
+    d.onclick=()=>openCrop(i);
+    d.innerHTML=`<img src="${im.u}"/><span class="pcrop">✂️ ক্রপ/জুম</span><button class="prem" onclick="event.stopPropagation();rmImg(${i})">×</button>`;
+    g.appendChild(d);
+  });
+}
+function rmImg(i){imgs.splice(i,1);rPrev();if(!imgs.length)$("sbar").classList.add("hide")}
+function clrImgs(){imgs=[];lastBrnStrip="";lastDobStrip="";$("fi").value="";$("ci").value="";rPrev();$("sbar").classList.add("hide")}
+
+/* Interactive Crop Modal */
+function openCrop(idx){
+  cropIdx=idx;cropRect=null;dragStart=null;
+  const src=imgs[idx].rawCvs;
+  cropImgObj=src;
+  const maxW=Math.min(window.innerWidth*.92,820),maxH=window.innerHeight*.70;
+  scaleRatio=Math.min(maxW/src.width,maxH/src.height,1);
+  const c=$("ccvs");
+  c.width=Math.round(src.width*scaleRatio);c.height=Math.round(src.height*scaleRatio);
+  drawCropCanvas();
+  $("cmod").classList.remove("hide");
+}
+function closeCrop(){$("cmod").classList.add("hide")}
+function resetCropSel(){cropRect=null;drawCropCanvas()}
+
+function drawCropCanvas(){
+  if(!cropImgObj)return;
+  const c=$("ccvs"),ctx=c.getContext("2d");
+  ctx.clearRect(0,0,c.width,c.height);
+  ctx.drawImage(cropImgObj,0,0,c.width,c.height);
+  if(cropRect&&cropRect.w>6&&cropRect.h>6){
+    ctx.fillStyle="rgba(0,0,0,.48)";ctx.fillRect(0,0,c.width,c.height);
+    ctx.drawImage(cropImgObj,cropRect.x/scaleRatio,cropRect.y/scaleRatio,cropRect.w/scaleRatio,cropRect.h/scaleRatio,cropRect.x,cropRect.y,cropRect.w,cropRect.h);
+    ctx.strokeStyle="#10b981";ctx.lineWidth=2.5;ctx.strokeRect(cropRect.x,cropRect.y,cropRect.w,cropRect.h);
+  }
+}
+
+function setupCropCanvas(){
+  const c=$("ccvs");
+  const pos=e=>{
+    const r=c.getBoundingClientRect(),p=e.touches?e.touches[0]:e;
+    return {x:Math.max(0,Math.min(c.width,p.clientX-r.left)),y:Math.max(0,Math.min(c.height,p.clientY-r.top))};
+  };
+  const start=e=>{e.preventDefault();dragStart=pos(e);cropRect={x:dragStart.x,y:dragStart.y,w:0,h:0}};
+  const move=e=>{
+    if(!dragStart)return;e.preventDefault();
+    const cur=pos(e);
+    cropRect={x:Math.min(dragStart.x,cur.x),y:Math.min(dragStart.y,cur.y),w:Math.abs(cur.x-dragStart.x),h:Math.abs(cur.y-dragStart.y)};
+    drawCropCanvas();
+  };
+  const end=()=>{dragStart=null};
+  c.addEventListener("mousedown",start);window.addEventListener("mousemove",move);window.addEventListener("mouseup",end);
+  c.addEventListener("touchstart",start,{passive:false});c.addEventListener("touchmove",move,{passive:false});c.addEventListener("touchend",end);
+}
+
+async function applyCropAndScan(){
+  if(!cropRect||cropRect.w<15||cropRect.h<15){closeCrop();return startScan(true)}
+  const sx=Math.round(cropRect.x/scaleRatio),sy=Math.round(cropRect.y/scaleRatio);
+  const sw=Math.round(cropRect.w/scaleRatio),sh=Math.round(cropRect.h/scaleRatio);
+  const c=document.createElement("canvas");c.width=sw;c.height=sh;
+  c.getContext("2d").drawImage(cropImgObj,sx,sy,sw,sh,0,0,sw,sh);
+  imgs[cropIdx]=buildImgEntry(c);
+  closeCrop();rPrev();
+  await startScan(true);
+}
+
+function setLoad(busy,msg){
+  $("sbar").classList.remove("hide");
+  $("pbar").classList.toggle("hide",!busy);
+  $("stxt").textContent=msg;
+  $("sbtn").disabled=busy;$("dbtn").disabled=busy;
+}
+
+async function callGemini(key,parts,models,timeoutMs){
+  let lastErr="";
+  for(const m of models){
+    const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),timeoutMs);
+    try{
+      const gc={responseMimeType:"application/json"};
+      if(m.lvl==="budget0")gc.thinkingConfig={thinkingBudget:0};
+      else{if(!m.ultra)gc.mediaResolution="MEDIA_RESOLUTION_HIGH";gc.thinkingConfig={thinkingLevel:m.lvl}}
+      const reqParts=m.ultra?parts.map(p=>p.inline_data?{...p,mediaResolution:{level:"MEDIA_RESOLUTION_ULTRA_HIGH"}}:p):parts;
+      const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m.id}:generateContent?key=${encodeURIComponent(key)}`,{
+        method:"POST",signal:ac.signal,headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({contents:[{role:"user",parts:reqParts}],generationConfig:gc})
+      });
+      clearTimeout(tm);
+      const d=await res.json();
+      if(res.ok&&d?.candidates?.[0]?.content?.parts?.[0]?.text){
+        return {model:m.id,text:d.candidates[0].content.parts[0].text};
+      }
+      lastErr=d?.error?.message||`HTTP ${res.status}`;
+      if(![400,404,429,503].includes(res.status))break;
+    }catch(e){
+      clearTimeout(tm);
+      lastErr=e.name==="AbortError"?"Timeout":e.message;
+    }
+  }
+  throw new Error(lastErr||"AI উত্তর পাওয়া যায়নি");
+}
+
+function cropBoxFromRaw(rawCvs,box){
+  if(!Array.isArray(box)||box.length!==4)return null;
+  const [y1,x1,y2,x2]=box.map(Number);
+  if([y1,x1,y2,x2].some(isNaN)||y2<=y1||x2<=x1)return null;
+  const W=rawCvs.width,H=rawCvs.height;
+  const py=Math.max(25,Math.round((y2-y1)*.45));
+  const px=Math.max(28,Math.round((x2-x1)*.10));
+  const cy1=Math.max(0,y1-py),cy2=Math.min(1000,y2+py);
+  const cx1=Math.max(0,x1-px),cx2=Math.min(1000,x2+px);
+  const sx=Math.round((cx1/1000)*W),sy=Math.round((cy1/1000)*H);
+  const sw=Math.max(20,Math.round(((cx2-cx1)/1000)*W));
+  const sh=Math.max(20,Math.round(((cy2-cy1)/1000)*H));
+  return cropToB64(rawCvs,sx,sy,sw,sh,1500,.95);
+}
+
+async function startScan(deep=false){
+  if(!imgs.length)return;
+  lastBrnStrip="";lastDobStrip="";
+  const t0=performance.now();
+  try{
+    const k=$("kinput").value.trim()||localStorage.getItem(KS);
+    if(mode==="ai"&&k)await runAI(k,t0,deep);
+    else await runOff(t0);
+  }catch(e){console.error(e);setLoad(false,"❌ সমস্যা: "+(e.message||e))}
+}
+
+async function runAI(key,t0,deep){
+  setLoad(true,"⚡ ধাপ ১/২: তথ্য ও লোকেশন পড়া হচ্ছে...");
+  const p1Prompt=`বাংলাদেশি জন্ম নিবন্ধন সনদ ও NID-এর নিখুঁত OCR করুন।
+1. ইংরেজি নামের বানান (name_en, father_name_en, mother_name_en): ছবিতে ইংরেজি থাকলে হুবহু; শুধু বাংলা থাকলে প্রচলিত বাংলাদেশি ইংরেজি বানান (Md., Mst., Akter, Hossain, Rahman, Molla, Khatun, Begum) দিন। ইংরেজি থাকলে বাংলা নামও (লাইলি, নিলুফা, তাসিন) সঠিকভাবে দিন।
+2. বাংলা অঙ্ক: '8'-এর মতো বদ্ধ দুই-গোল = বাংলা ৪ (=4, কখনোই 8 নয়! ১৪=14, ২০০৪=2004)। খোলা বাঁকা হুক = ৮ (=8)। ৫=5, ৬=6।
+3. জন্ম নিবন্ধন / আইডি নম্বর ("id_raw", "id_number_en") এবং জন্ম তারিখ ("dob_raw", "dob_en" DD/MM/YYYY) দিন।
+4. পাশাপাশি নম্বর ও জন্ম তারিখ ছবির ঠিক কোন জায়গায় আছে তার [ymin, xmin, ymax, xmax] (0-1000 স্কেলে) যথাক্রমে "brn_box" এবং "dob_box" ঘরে দিন (যেমন [290, 220, 345, 790])। একাধিক ছবি থাকলে "brn_img_idx" (0 বা 1) দিন।
+5. "extra_fields"-এ ঠিকানা ও বাকি তথ্য দিন।
+JSON: {"document_type":"","name_bn":"","name_en":"","father_name_bn":"","father_name_en":"","mother_name_bn":"","mother_name_en":"","dob_raw":"","dob_en":"","id_raw":"","id_number_en":"","brn_img_idx":0,"brn_box":[0,0,0,0],"dob_box":[0,0,0,0],"extra_fields":[{"key":"","value":""}]}`;
+
+  const fastModels=[
+    {id:"gemini-4-hydrogen",lvl:"low",ultra:false},
+    {id:"gemini-3.8-flash",lvl:"low",ultra:false},
+    {id:"gemini-3.5-flash-lite",lvl:"low",ultra:false},
+    {id:"gemini-2.5-flash-lite",lvl:"budget0",ultra:false}
+  ];
+  const deepModels=[
+    {id:"gemini-4-hydrogen",lvl:"medium",ultra:true},
+    {id:"gemini-3.8-flash",lvl:"low",ultra:true},
+    {id:"gemini-3.5-flash-lite",lvl:"low",ultra:false}
+  ];
+
+  const p1Parts=[{text:p1Prompt},...imgs.map(i=>({inline_data:{mime_type:i.mt,data:i.b64}}))];
+  const r1=await callGemini(key,p1Parts,deep?deepModels:fastModels,deep?18000:11000);
+  const p=JSON.parse(r1.text.replace(/^```json\s*/i,"").replace(/```$/i,"").trim());
+
+  let bestDob=pickDob(p.dob_raw,p.dob_en);
+  let bestId=pickId(p.id_raw,p.id_number_en);
+
+  // Show Pass 1 results immediately!
+  let ff=orderFields({nb:p.name_bn,ne:p.name_en,fb:p.father_name_bn,fe:p.father_name_en,mb:p.mother_name_bn,me:p.mother_name_en,dob:bestDob,id:bestId,ex:p.extra_fields});
+  let summary=ff.filter(f=>(f.value||"").trim()).map(f=>`${f.key}: ${f.value}`).join("\n");
+  showRes(p.document_type||"ডকুমেন্ট",ff,summary);
+
+  // Pass 2: Macro-Zoom crop verification from ORIGINAL high-res camera canvas!
+  const imgIdx=Math.min(imgs.length-1,Math.max(0,Number(p.brn_img_idx)||0));
+  const rawCvs=imgs[imgIdx]?.rawCvs;
+  const brnCrop=rawCvs?cropBoxFromRaw(rawCvs,p.brn_box):null;
+  const dobCrop=rawCvs?cropBoxFromRaw(rawCvs,p.dob_box):null;
+
+  if(brnCrop||dobCrop){
+    if(brnCrop)lastBrnStrip=brnCrop.u;
+    if(dobCrop)lastDobStrip=dobCrop.u;
+    rFields(); // show cropped visual strip immediately
+
+    setLoad(true,"🔍 ধাপ ২/২: নম্বর ও তারিখ ১০x ম্যাক্রো-জুমে যাচাই হচ্ছে...");
+    try{
+      const p2Parts=[{text:`এই জুম করা স্ট্রিপ ছবিগুলো থেকে শুধু নির্ভুল নম্বর ও তারিখ পড়ুন।
+সতর্কতা: প্রতিটি বদ্ধ ঘরের ভেতরের অঙ্ক আলাদাভাবে দেখুন (ঘরের খাড়া দাগ '|' কে ১ ধরবেন না)। বাংলা '৪' দেখতে ইংরেজি '8'-এর মতো বদ্ধ দুই-গোল—বাংলা অঙ্কে সেটি অবশ্যই ৪ (=4), কখনোই 8 নয়! বাংলা '৮' হলো খোলা বাঁকা হুক। ১৭ ডিজিটের জন্ম নিবন্ধন নম্বর বাম থেকে ডানে একটি একটি করে গুনে লিখুন।
+${brnCrop?"১ম ছবিতে জন্ম নিবন্ধন / আইডি নম্বর।":""}
+${dobCrop?(brnCrop?"২য়":"১ম")+" ছবিতে জন্ম তারিখ।":""}
+JSON: {"id_raw":"","id_number_en":"","dob_raw":"","dob_en":""}`}];
+      if(brnCrop)p2Parts.push({inline_data:{mime_type:"image/jpeg",data:brnCrop.b64}});
+      if(dobCrop)p2Parts.push({inline_data:{mime_type:"image/jpeg",data:dobCrop.b64}});
+
+      const r2=await callGemini(key,p2Parts,fastModels,8500);
+      const p2=JSON.parse(r2.text.replace(/^```json\s*/i,"").replace(/```$/i,"").trim());
+
+      const zId=pickId(p2.id_raw,p2.id_number_en);
+      const zDob=pickDob(p2.dob_raw,p2.dob_en);
+      if(zId&&(zId.length===17||bestId.length!==17||zId.length>=bestId.length))bestId=zId;
+      if(zDob&&fmtDate(zDob).match(/^\d{2}\/\d{2}\/\d{4}$/))bestDob=zDob;
+
+      ff=orderFields({nb:p.name_bn,ne:p.name_en,fb:p.father_name_bn,fe:p.father_name_en,mb:p.mother_name_bn,me:p.mother_name_en,dob:bestDob,id:bestId,ex:p.extra_fields});
+      summary=ff.filter(f=>(f.value||"").trim()).map(f=>`${f.key}: ${f.value}`).join("\n");
+      showRes(p.document_type||"ডকুমেন্ট",ff,summary);
+    }catch(e2){
+      console.warn("Macro verify skipped:",e2);
+    }
+  }
+
+  const sec=((performance.now()-t0)/1000).toFixed(1);
+  saveHist(p.document_type||"ডকুমেন্ট",ff,summary);
+  setLoad(false,`✅ সম্পন্ন! (${sec} সেকেন্ড)`);
+}
+
+function pickDob(raw,en){
+  return /[০-৯]/.test(raw||"")?raw:(en||raw||"");
+}
+
+function pickId(raw,en){
+  const r=toEn(raw||"").replace(/\D/g,"");
+  const e=toEn(en||"").replace(/\D/g,"");
+  if(e.length===17&&r.length!==17)return e;
+  if(r.length===17&&e.length!==17)return r;
+  if(/[০-৯]/.test(raw||"")&&r.length>=e.length)return r;
+  return e||r||en||raw||"";
+}
+
+function loadTess(){
+  if(tessLoaded||window.Tesseract)return Promise.resolve();
+  return new Promise((res,rej)=>{
+    const s=document.createElement("script");
+    s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+    s.onload=()=>{tessLoaded=true;res()};
+    s.onerror=()=>rej(new Error("অফলাইন ইঞ্জিন লোড হয়নি"));
+    document.head.appendChild(s);
+  });
+}
+
+async function runOff(t0){
+  setLoad(true,"📴 অফলাইন স্ক্যান হচ্ছে...");
+  await loadTess();
+  let raw="";
+  for(let i=0;i<imgs.length;i++){
+    const r=await Tesseract.recognize(imgs[i].u,"ben+eng",{logger:m=>{if(m.status==="recognizing text")setLoad(true,`📴 পড়া হচ্ছে (${i+1}): ${Math.round(m.progress*100)}%`)}});
+    let txt=r.data.text||"";
+    if(/[\u0980-\u09FF]{6,}/.test(txt)&&/জন্ম|নিবন্ধন|নাম|পিতা|মাতা/.test(txt)){
+      const rb=await Tesseract.recognize(imgs[i].u,"ben");
+      if((rb.data.text||"").length>20)txt=rb.data.text;
+    }
+    raw+=(i?"\n---\n":"")+txt;
+  }
+  const ex=parseOff(raw),ff=orderFields(ex),dt=ex.bc?"জন্ম নিবন্ধন (অফলাইন)":"ডকুমেন্ট (অফলাইন)";
+  const sec=((performance.now()-t0)/1000).toFixed(1);
+  showRes(dt,ff,raw.trim());saveHist(dt,ff,raw.trim());
+  setLoad(false,`✅ অফলাইন সম্পন্ন! (${sec} সেকেন্ড)`);
+}
+
+function parseOff(raw){
+  const ls=raw.split(/\r?\n/).map(l=>l.trim()).filter(Boolean),used=new Set();
+  const d={nb:"",ne:"",fb:"",fe:"",mb:"",me:"",dob:"",id:"",ex:[],bc:/জন্ম|নিবন্ধন|Birth\s*Registration/i.test(raw)};
+  const ps=[
+    {t:"nb",r:/^(?:নিবন্ধিত\s*ব্যক্তির\s*নাম|নাম)\s*[:：\-]?\s*(.+)$/i,bn:1},
+    {t:"ne",r:/^(?:Name(?:\s*of\s*Child)?)\s*[:：\-]?\s*([A-Za-z.\s\-]+)$/i},
+    {t:"fb",r:/^(?:পিতা|পিতার\s*নাম)\s*[:：\-]?\s*(.+)$/i,bn:1},
+    {t:"fe",r:/^(?:Father(?:'s)?\s*Name)\s*[:：\-]?\s*([A-Za-z.\s\-]+)$/i},
+    {t:"mb",r:/^(?:মাতা|মাতার\s*নাম)\s*[:：\-]?\s*(.+)$/i,bn:1},
+    {t:"me",r:/^(?:Mother(?:'s)?\s*Name)\s*[:：\-]?\s*([A-Za-z.\s\-]+)$/i},
+    {t:"dob",r:/(?:Date\s*of\s*Birth|DOB|জন্ম\s*তারিখ)\s*[:：\-]?\s*(.+)$/i},
+    {t:"id",r:/(?:Birth\s*Registration\s*(?:No|Number)|জন্ম\s*নিবন্ধন\s*(?:নং|নম্বর)|নিবন্ধন\s*নং|ID\s*NO|NID\s*No\.?|আইডি\s*নং)\s*[:：\-]?\s*([0-9০-৯\s\-]{8,30})/i}
+  ];
+  ls.forEach((l,i)=>{for(const p of ps){const m=l.match(p.r);if(m&&m[1]&&!d[p.t]){const v=m[1].trim();if(p.bn&&/^[A-Za-z.\s]+$/.test(v))continue;d[p.t]=v;used.add(i);break}}});
+  if(!d.id){const m=noGapDigits(toEn(raw)).match(/\b(\d{17}|\d{13}|\d{10})\b/);if(m)d.id=m[1]}
+  let c=1;ls.forEach((l,i)=>{if(!used.has(i)&&l.length>1)d.ex.push({key:`তথ্য ${c++}`,value:noGapDigits(fmtDate(toEn(l)))})});
+  return d;
+}
+
+function noGapDigits(s){let v=String(s||"");while(/(\d)\s+(\d)/.test(v))v=v.replace(/(\d)\s+(\d)/g,"$1$2");return v}
+
+function orderFields({nb,ne,fb,fe,mb,me,dob,id,ex}){
+  const f=[],blk=v=>!v||/^(n\/a|none|null|নেই|পাওয়া যায়নি|-)$/i.test(v.trim());
+  nb=blk(nb)?"":nb.trim();ne=blk(ne)?"":ne.trim();
+  if(!ne&&nb)ne=bn2en(nb);if(!nb&&ne)nb=en2bn(ne);
+  fb=blk(fb)?"":fb.trim();fe=blk(fe)?"":fe.trim();
+  if(!fe&&fb)fe=bn2en(fb);if(!fb&&fe)fb=en2bn(fe);
+  mb=blk(mb)?"":mb.trim();me=blk(me)?"":me.trim();
+  if(!me&&mb)me=bn2en(mb);if(!mb&&me)mb=en2bn(me);
+
+  const cd=fmtDate(dob||""),ci=toEn(id||"").replace(/\s+/g,"").trim();
+  f.push({key:"১. নিজের নাম (বাংলা)",value:nb,rt:"pri"},{key:"২. নিজের নাম (English)",value:ne,rt:"ens"},
+         {key:"৩. বাবার নাম (বাংলা)",value:fb,rt:"pri"},{key:"৪. বাবার নাম (English)",value:fe,rt:"ens"},
+         {key:"৫. মাতার নাম (বাংলা)",value:mb,rt:"pri"},{key:"৬. মাতার নাম (English)",value:me,rt:"ens"},
+         {key:"৭. জন্ম তারিখ (DD/MM/YYYY)",value:cd,rt:"pri",isDob:1},{key:"৮. জন্ম নিবন্ধন / আইডি নম্বর",value:ci,rt:"pri",isId:1});
+  const m=cd.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if(m){const age=calcAge(new Date(+m[3],+m[2]-1,+m[1]));if(age)f.push({key:"৯. বয়স (অটো হিসাব)",value:age,rt:"pri"})}
+  const seen=new Set(f.map(x=>(x.value||"").toLowerCase().trim()).filter(Boolean));
+  if(Array.isArray(ex))for(const it of ex){
+    if(!it?.value||!String(it.value).trim())continue;
+    const k=String(it.key||"তথ্য").trim();
+    let v=fmtDate(toEn(String(it.value).trim()));
+    if(/নম্বর|নং|no|number|nid|pin|পিন|আইডি|id|phone|মোবাইল|কোড|code|রেজি/i.test(k))v=v.replace(/\s+/g,"").trim();
+    else v=noGapDigits(v);
+    if(seen.has(v.toLowerCase().trim()))continue;
+    seen.add(v.toLowerCase().trim());
+    f.push({key:k,value:v});
+  }
+  return f;
+}
+
+const pad=n=>String(n).padStart(2,"0");
+const toEn=s=>String(s||"").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d));
+
+function fmtDate(s){
+  if(!s)return"";
+  s=toEn(s).trim().replace(/(\d+)(?:শে|লা|রা|ঠা|ই|st|nd|rd|th)/gi,"$1");
+  const bm=[["জানুয়ারি|জানুয়ারি|জানুয়ারী|জানু\\.?","01"],["ফেব্রুয়ারি|ফেব্রুয়ারি|ফেব্রুয়ারী|ফেব্রু\\.?","02"],["মার্চ","03"],["এপ্রিল","04"],["মে","05"],["জুন","06"],["জুলাই","07"],["আগস্ট|আগষ্ট","08"],["সেপ্টেম্বর|সেপ্টে\\.?","09"],["অক্টোবর|অক্টো\\.?","10"],["নভেম্বর|নভে\\.?","11"],["ডিসেম্বর|ডিসে\\.?","12"]];
+  for(const[p,mm]of bm)s=s.replace(new RegExp(`(^|[\\s\\d\\/\\-\\.,:])(?:${p})(?=$|[\\s\\d\\/\\-\\.,:])`,"g"),`$1 M${mm}M `);
+  const em=[[/\b(?:january|jan)\.?\b/gi,"01"],[/\b(?:february|feb)\.?\b/gi,"02"],[/\b(?:march|mar)\.?\b/gi,"03"],[/\b(?:april|apr)\.?\b/gi,"04"],[/\bmay\b/gi,"05"],[/\b(?:june|jun)\.?\b/gi,"06"],[/\b(?:july|jul)\.?\b/gi,"07"],[/\b(?:august|aug)\.?\b/gi,"08"],[/\b(?:september|sept|sep)\.?\b/gi,"09"],[/\b(?:october|oct)\.?\b/gi,"10"],[/\b(?:november|nov)\.?\b/gi,"11"],[/\b(?:december|dec)\.?\b/gi,"12"]];
+  for(const[r,mm]of em)s=s.replace(r,` M${mm}M `);
+  s=s.replace(/[,]+/g," ").replace(/\s+/g," ").trim();
+  s=s.replace(/\b(\d{1,2})[\s\/\-\.]+M(\d{2})M[\s\/\-\.]+(\d{4})\b/g,(_,d,m,y)=>`${pad(d)}/${m}/${y}`);
+  s=s.replace(/\bM(\d{2})M[\s\/\-\.]+(\d{1,2})[\s\/\-\.]+(\d{4})\b/g,(_,m,d,y)=>`${pad(d)}/${m}/${y}`);
+  s=s.replace(/\b(\d{4})[\/\-\.](\d{1,2})[\/\-\.](\d{1,2})\b/g,(_,y,m,d)=>`${pad(d)}/${pad(m)}/${y}`);
+  s=s.replace(/\b(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})\b/g,(_,d,m,y)=>`${pad(d)}/${pad(m)}/${y}`);
+  return s.trim();
+}
+
+function bn2en(t){
+  const dc={"মোঃ":"Md.","মো:":"Md.","মো.":"Md.","মুহাম্মদ":"Muhammad","মোহাম্মদ":"Mohammad","মোসাঃ":"Mst.","মোছাঃ":"Mst.","মোসাম্মৎ":"Mst.","শেখ":"Sheikh","সৈয়দ":"Syed","সৈয়দ":"Syed","কাজী":"Kazi","খান":"Khan","চৌধুরী":"Chowdhury","সরকার":"Sarker","মন্ডল":"Mondal","মণ্ডল":"Mondal","বিশ্বাস":"Biswas","আহমেদ":"Ahmed","আহম্মেদ":"Ahmed","রহমান":"Rahman","রহিম":"Rahim","করিম":"Karim","ইসলাম":"Islam","হোসেন":"Hossain","হোসাইন":"Hossain","হাসান":"Hasan","আলী":"Ali","আলি":"Ali","উদ্দিন":"Uddin","উদ্দীন":"Uddin","আক্তার":"Akter","খাতুন":"Khatun","বেগম":"Begum","বিবি":"Bibi","জাহান":"Jahan","পারভীন":"Parvin","সুলতানা":"Sultana","আকাশ":"Akash","মিয়া":"Mia","মিয়া":"Mia","হক":"Haque","তালুকদার":"Talukder","মজুমদার":"Majumder","মোল্লা":"Molla","গাজী":"Gazi","দাস":"Das","রায়":"Roy","রায়":"Roy","সাহা":"Saha","ঘোষ":"Ghosh","আব্দুল":"Abdul","আবদুল":"Abdul","আব্দুল্লাহ":"Abdullah","আবুল":"Abul","নূর":"Nur","নুর":"Nur","রফিকুল":"Rafiqul","আমিন":"Amin","আলম":"Alam","সুমাইয়া":"Sumaiya","নুসরাত":"Nusrat","ফাতেমা":"Fatema","সাকিব":"Sakib","রাকিব":"Rakib"};
+  const co={"ক":"k","খ":"kh","গ":"g","ঘ":"gh","ঙ":"ng","চ":"ch","ছ":"chh","জ":"j","ঝ":"jh","ঞ":"n","ট":"t","ঠ":"th","ড":"d","ঢ":"dh","ণ":"n","ত":"t","থ":"th","দ":"d","ধ":"dh","ন":"n","প":"p","ফ":"f","ব":"b","ভ":"bh","ম":"m","য":"j","র":"r","ল":"l","শ":"sh","ষ":"sh","স":"s","হ":"h","ড়":"r","ঢ়":"rh","য়":"y","ৎ":"t","ং":"ng","ঃ":"h","ঁ":""};
+  const vo={"অ":"o","আ":"a","ই":"i","ঈ":"i","উ":"u","ঊ":"u","ঋ":"ri","এ":"e","ঐ":"oi","ও":"o","ঔ":"ou"};
+  const ka={"া":"a","ি":"i","ী":"i","ু":"u","ূ":"u","ৃ":"ri","ে":"e","ৈ":"oi","ো":"o","ৌ":"ou"};
+  return t.trim().split(/\s+/).map(w=>{
+    if(dc[w])return dc[w];if(/^[A-Za-z.\-]+$/.test(w))return w;
+    let o="",cs=Array.from(w);
+    for(let i=0;i<cs.length;i++){const c=cs[i],n=cs[i+1];
+      if(vo[c])o+=vo[c];
+      else if(co[c]!==undefined){if(n==="্"){o+=co[c];i++}else if(n&&ka[n]){o+=co[c]+ka[n];i++}else{o+=co[c];if(i<cs.length-1&&n&&co[n]!==undefined&&c!=="ং"&&c!=="ৎ")o+="a"}}
+      else if(ka[c])o+=ka[c];else o+=c;
+    }
+    return o?o[0].toUpperCase()+o.slice(1):w;
+  }).join(" ");
+}
+
+function en2bn(t){
+  const dc={"md.":"মোঃ","md":"মোঃ","mohammad":"মোহাম্মদ","muhammad":"মুহাম্মদ","mst.":"মোসাঃ","mst":"মোসাঃ","mosammat":"মোসাম্মৎ","sheikh":"শেখ","syed":"সৈয়দ","kazi":"কাজী","khan":"খান","chowdhury":"চৌধুরী","sarker":"সরকার","sarkar":"সরকার","mondal":"মন্ডল","biswas":"বিশ্বাস","ahmed":"আহমেদ","ahmad":"আহমদ","rahman":"রহমান","rahim":"রহিম","karim":"করিম","islam":"ইসলাম","hossain":"হোসেন","hussain":"হুসেন","hasan":"হাসান","hassan":"হাসান","ali":"আলী","uddin":"উদ্দিন","akter":"আক্তার","akhtar":"আখতার","khatun":"খাতুন","begum":"বেগম","bibi":"বিবি","jahan":"জাহান","parvin":"পারভীন","parveen":"পারভীন","sultana":"সুলতানা","akash":"আকাশ","mia":"মিয়া","miah":"মিয়া","haque":"হক","talukder":"তালুকদার","majumder":"মজুমদার","molla":"মোল্লা","mollah":"মোল্লা","gazi":"গাজী","das":"দাস","roy":"রায়","saha":"সাহা","ghosh":"ঘোষ","abdul":"আব্দুল","abdullah":"আব্দুল্লাহ","abul":"আবুল","nur":"নূর","babul":"বাবুল","tasin":"তাসিন","nilufa":"নিলুফা","nilufar":"নিলুফার","alam":"আলম","amin":"আমিন","sakib":"সাকিব","rakib":"রাকিব","fatema":"ফাতেমা","sumaiya":"সুমাইয়া","nusrat":"নুসরাত"};
+  const con=[["chh","ছ"],["sh","শ"],["ch","চ"],["kh","খ"],["gh","ঘ"],["jh","ঝ"],["th","থ"],["dh","ধ"],["ph","ফ"],["bh","ভ"],["ng","ং"],["k","ক"],["g","গ"],["c","ক"],["j","জ"],["t","ত"],["d","দ"],["n","ন"],["p","প"],["f","ফ"],["b","ব"],["m","ম"],["r","র"],["l","ল"],["s","স"],["h","হ"],["y","ইয়"],["v","ভ"],["w","ওয়"],["z","জ"],["q","ক"]];
+  const vow=[["oo","ু"],["ee","ী"],["aa","া"],["ai","াই"],["oi","ৈ"],["ou","ৌ"],["au","ৌ"],["a","া"],["i","ি"],["u","ু"],["e","ে"],["o","ো"]];
+  const ivw=[["oo","উ"],["ee","ঈ"],["aa","আ"],["ai","আই"],["oi","ঐ"],["ou","ঔ"],["a","আ"],["i","ই"],["u","উ"],["e","এ"],["o","ও"]];
+  return t.trim().split(/\s+/).map(w=>{
+    const lw=w.toLowerCase();
+    if(dc[lw])return dc[lw];
+    if(/[^\x00-\x7F]/.test(w))return w;
+    let s=lw.replace(/[^a-z]/g,""),out="",i=0;
+    while(i<s.length){
+      if(i===0){let m=ivw.find(([k])=>s.startsWith(k,i));if(m){out+=m[1];i+=m[0].length;continue}}
+      let mc=con.find(([k])=>s.startsWith(k,i));
+      if(mc){out+=mc[1];i+=mc[0].length;let mv=vow.find(([k])=>s.startsWith(k,i));if(mv){out+=mv[1];i+=mv[0].length}continue}
+      let mv=vow.find(([k])=>s.startsWith(k,i));
+      if(mv){out+=mv[1];i+=mv[0].length;continue}
+      i++;
+    }
+    return out||w;
+  }).join(" ");
+}
+
+function calcAge(d){
+  const n=new Date();if(!d||isNaN(d)||d>n)return null;
+  let y=n.getFullYear()-d.getFullYear(),m=n.getMonth()-d.getMonth(),dd=n.getDate()-d.getDate();
+  if(dd<0){m--;dd+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}
+  if(m<0){y--;m+=12}
+  return `${y} Years, ${m} Months, ${dd} Days`;
+}
+
+function showRes(dt,fs,raw){
+  fields=fs.map(x=>({...x}));$("dbadge").textContent=dt;$("rawTa").value=raw;
+  $("rpanel").classList.remove("hide");rFields();rLines(raw);
+  $("rpanel").scrollIntoView({behavior:"smooth"});
+}
+
+function autoH(el){el.style.height="auto";el.style.height=Math.max(38,el.scrollHeight)+"px"}
+
+function updateDigitInfo(dcEl,grpEl,val){
+  const nums=String(val||"").replace(/\D/g,"");
+  const len=nums.length;
+  if(!len){dcEl.textContent="";grpEl.textContent="";grpEl.classList.add("hide");return}
+  if(len===17){
+    dcEl.textContent="✅ ১৭ ডিজিট (জন্ম নিবন্ধন)";dcEl.className="dcount";
+    grpEl.textContent=`মিলিয়ে নিন: ${nums.slice(0,4)} • ${nums.slice(4,6)} • ${nums.slice(6,11)} • ${nums.slice(11)}`;
+    grpEl.classList.remove("hide");
+  }else if(len===10||len===13){
+    dcEl.textContent=`✅ ${len} ডিজিট (NID)`;dcEl.className="dcount";
+    grpEl.textContent=len===10?`মিলিয়ে নিন: ${nums.slice(0,3)} • ${nums.slice(3,6)} • ${nums.slice(6)}`:"";
+    grpEl.classList.toggle("hide",len!==10);
+  }else{
+    dcEl.textContent=`⚠️ ${len} ডিজিট পাওয়া গেছে (জন্ম নিবন্ধন ১৭ ডিজিট হয়)`;dcEl.className="dcount warn";
+    grpEl.classList.add("hide");
+  }
+}
+
+function rFields(){
+  const l=$("flist");l.innerHTML="";
+  fields.forEach((it,i)=>{
+    const r=document.createElement("div");r.className="frow"+(it.rt?" "+it.rt:"");
+    const k=document.createElement("input");k.type="text";k.className="fkey";k.value=it.key;k.oninput=e=>fields[i].key=e.target.value;
+    const vw=document.createElement("div");vw.className="valwrap";
+    const v=document.createElement("textarea");v.className="fval";v.rows=1;v.value=it.value||"";
+
+    if(it.isId&&lastBrnStrip){
+      const si=document.createElement("img");si.src=lastBrnStrip;si.className="strip-img";si.title="মূল ছবির নম্বর";
+      vw.appendChild(si);
+    }
+    if(it.isDob&&lastDobStrip){
+      const sd=document.createElement("img");sd.src=lastDobStrip;sd.className="strip-img";sd.title="মূল ছবির জন্ম তারিখ";
+      vw.appendChild(sd);
+    }
+
+    let dc=null,grp=null;
+    if(it.isId){
+      const meta=document.createElement("div");meta.className="dmeta";
+      dc=document.createElement("span");grp=document.createElement("span");grp.className="dgroup hide";
+      meta.append(dc,grp);updateDigitInfo(dc,grp,v.value);
+      vw.appendChild(v);vw.appendChild(meta);
+    }else{
+      vw.appendChild(v);
+    }
+    v.oninput=e=>{fields[i].value=e.target.value;autoH(v);if(dc)updateDigitInfo(dc,grp,e.target.value)};
+    const b=document.createElement("button");b.className="cbtn";b.textContent="📋 Copy";b.onclick=()=>cp(v.value,b);
+    r.append(k,vw,b);l.appendChild(r);
+    requestAnimationFrame(()=>autoH(v));
+  });
+}
+
+function rLines(raw){
+  const b=$("lclist");b.innerHTML="";
+  (raw||"").split(/\r?\n/).map(x=>x.trim()).filter(Boolean).forEach(ln=>{
+    const d=document.createElement("div");d.className="lcitem";
+    const s=document.createElement("span");s.textContent=ln;
+    const bt=document.createElement("button");bt.className="cbtn";bt.style.minWidth="75px";bt.style.padding="5px 10px";bt.textContent="Copy";bt.onclick=()=>cp(ln,bt);
+    d.append(s,bt);b.appendChild(d);
+  });
+}
+function tgLine(){$("lclist").classList.toggle("hide")}
+function addField(){fields.push({key:"নতুন ক্যাটাগরি",value:""});rFields()}
+
+function downloadTxt(){
+  const txt=fields.filter(f=>(f.value||"").trim()).map(f=>`${f.key}: ${f.value}`).join("\n");
+  const blob=new Blob([txt],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  const nm=(fields[1]?.value||fields[0]?.value||"scan").replace(/[^A-Za-z0-9_\-]/g,"_");
+  a.download=`${nm}.txt`;a.click();URL.revokeObjectURL(a.href);
+}
+
+async function cp(txt,btn){
+  let ok=false;
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(txt);ok=true}}catch(_){}
+  if(!ok){const t=document.createElement("textarea");t.value=txt;t.style.position="fixed";t.style.left="-9999px";document.body.appendChild(t);t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand("copy")}catch(_){}document.body.removeChild(t)}
+  if(ok){
+    toast("কপি হয়েছে!");
+    if(btn){const o=btn.textContent;btn.textContent="✅ কপি!";btn.classList.add("ok");setTimeout(()=>{btn.textContent=o;btn.classList.remove("ok")},1100)}
+  }
+}
+function copyAll(){cp(fields.filter(f=>(f.value||"").trim()).map(f=>`${f.key}: ${f.value}`).join("\n"),$("callBtn"))}
+function copyRaw(){cp($("rawTa").value,$("crawBtn"))}
+
+function saveHist(dt,fs,raw){
+  const h=JSON.parse(localStorage.getItem(HS)||"[]"),tt=fs.find(f=>f.value&&/নাম|name/i.test(f.key))?.value||dt;
+  h.unshift({dt,tt,fs,raw});if(h.length>15)h.pop();
+  localStorage.setItem(HS,JSON.stringify(h));rHist();
+}
+function rHist(){
+  const b=$("hlist"),h=JSON.parse(localStorage.getItem(HS)||"[]");
+  if(!h.length){b.textContent="এখনও কোনো স্ক্যান সেভ হয়নি।";return}
+  b.innerHTML="";
+  h.forEach((x,i)=>{
+    const d=document.createElement("div");d.className="hitem";
+    d.innerHTML=`<div><strong>${esc(x.tt)}</strong> <span class="sm">(${esc(x.dt)})</span></div><button class="mbtn active" onclick="ldHist(${i})">📂 খুলুন</button>`;
+    b.appendChild(d);
+  });
+}
+function ldHist(i){lastBrnStrip="";lastDobStrip="";const h=JSON.parse(localStorage.getItem(HS)||"[]");if(h[i])showRes(h[i].dt,h[i].fs,h[i].raw)}
+function clrHist(){localStorage.removeItem(HS);rHist()}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+</script>
+</body>
+</html>
