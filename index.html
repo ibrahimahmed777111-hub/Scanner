@@ -4,6 +4,16 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>আকাশ স্মার্ট স্ক্যানার প্রো — Made by আকাশ from Bhararia</title>
+
+<!-- Google Analytics 4 (নিচের ২ জায়গায় G-XXXXXXXXXX বদলে আপনার নিজের Measurement ID বসান) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BWL0L9F19Q"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-XXXXXXXXXX');
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet"/>
@@ -25,7 +35,6 @@ html,body{
 }
 .wrap{max-width:960px;margin:0 auto;padding:14px 12px}
 
-/* Luxury Hero Header with Locked Transparent Portrait (akash.jpg) */
 header{
   position:relative;overflow:hidden;
   display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
@@ -126,7 +135,6 @@ header>*:not(.hdr-bg):not(.hdr-shade){position:relative;z-index:1}
 .pfill{height:100%;width:38%;background:linear-gradient(90deg,#0ea5e9,#10b981,#f59e0b);border-radius:99px;animation:loadmove .85s infinite ease-in-out}
 @keyframes loadmove{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
 
-/* Family Jump Tabs & Serial Cards */
 .fam-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .fam-tab{
   cursor:pointer;border:1px solid rgba(56,189,248,.35);background:rgba(15,23,42,.85);
@@ -227,7 +235,6 @@ footer{text-align:center;color:var(--mu);font-size:.77rem;padding:4px 0 18px}
       <div class="utitle">📸 ছবি বা PDF দিন (Ctrl+V পেস্ট) — অটো স্ক্যান!</div>
       <div id="modeDesc" class="usub">১টি ছবি দিলেই সাথে সাথেই অটো স্ক্যান হবে</div>
 
-      <!-- 2-Way Mode Switcher: Single vs Family -->
       <div class="pmode-bar">
         <button id="pmSingle" class="mbtn active" onclick="setScanType('single')">👤 ১ জন</button>
         <button id="pmFam" class="mbtn" onclick="setScanType('family')">👨‍👩‍👧‍👦 ফ্যামিলি (একাধিক জন)</button>
@@ -254,7 +261,7 @@ footer{text-align:center;color:var(--mu);font-size:.77rem;padding:4px 0 18px}
         <div id="stxt" class="stxt"></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button id="sbtn" class="mbtn active" onclick="startScan(false)">⚡ ফাস্ট স্ক্যান</button>
-          <button id="dbtn" class="mbtn pill" onclick="startScan(true)">🎯 ডিপ স্ক্যান</button>
+          <button id="dbtn" class="mbtn pill" onclick="startScan(true)" title="অস্পষ্ট ছবির জন্য গভীর স্ক্যান">🎯 ডিপ স্ক্যান</button>
           <button class="mbtn pill" onclick="clrImgs()">🧹 ক্লিয়ার</button>
         </div>
       </div>
@@ -306,7 +313,6 @@ footer{text-align:center;color:var(--mu);font-size:.77rem;padding:4px 0 18px}
     </div>
   </div>
 
-  <!-- Local History -->
   <div class="panel">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
       <strong style="font-size:.9rem">🕒 পূর্বের স্ক্যান হিস্ট্রি</strong>
@@ -315,7 +321,6 @@ footer{text-align:center;color:var(--mu);font-size:.77rem;padding:4px 0 18px}
     <div id="hlist" class="sm" style="margin-top:6px">এখনও কোনো স্ক্যান সেভ হয়নি।</div>
   </div>
 
-  <!-- Gemini API Key Setup -->
   <div id="apanel" class="panel">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
       <strong style="font-size:.9rem">🔑 Google AI (Gemini 4) API Key সেটআপ</strong>
@@ -349,6 +354,10 @@ let mode="ai",scanType="single",imgs=[],fields=[],familyMembers=[],activeFamIdx=
 let tessLoaded=false,pdfLoaded=false;
 let cropIdx=0,cropImgObj=null,cropRect=null,dragStart=null,scaleRatio=1,lastBrnStrip="",lastDobStrip="";
 const $=id=>document.getElementById(id);
+
+function trackEvent(name,params){
+  try{if(typeof gtag==="function")gtag("event",name,params||{})}catch(_){}
+}
 
 window.addEventListener("DOMContentLoaded",()=>{
   const k=localStorage.getItem(KS)||"";
@@ -660,17 +669,18 @@ async function startScan(deep=false){
       lastBrnStrip=res.brnStrip;lastDobStrip=res.dobStrip;
       showRes(res.docType,res.fields,res.summary);
       saveHist(res.docType,res.fields,res.summary);
+      trackEvent("scan_completed",{scan_mode:"ai",scan_type:"single",doc_type:res.docType});
     }else{
       const res=await runOffEntry(imgs[0],"১/১");
       showRes(res.docType,res.fields,res.summary);
       saveHist(res.docType,res.fields,res.summary);
+      trackEvent("scan_completed",{scan_mode:"offline",scan_type:"single",doc_type:res.docType});
     }
     const sec=((performance.now()-t0)/1000).toFixed(1);
     setLoad(false,`✅ সম্পন্ন! (${sec} সেকেন্ড)`);
   }catch(e){console.error(e);setLoad(false,"❌ সমস্যা: "+(e.message||e))}
 }
 
-/* Family Multi-Member Sequential Scanner */
 async function scanFamilyBatch(batch,deep=false){
   const t0=performance.now();
   $("rpanel").classList.add("hide");
@@ -701,6 +711,7 @@ async function scanFamilyBatch(batch,deep=false){
       activeFamIdx=familyMembers.length-1;
       renderFamily();
       saveHist(`ফ্যামিলি #${idxNum}: ${title}`,res.fields,res.summary);
+      trackEvent("scan_completed",{scan_mode:(mode==="ai"&&k)?"ai":"offline",scan_type:"family",doc_type:res.docType});
     }catch(err){
       console.error(err);
       toast(`${lbl} স্ক্যান ব্যর্থ: ${err.message}`);
@@ -786,6 +797,7 @@ function downloadFamilyTxt(){
   const blob=new Blob([formatAllFamilyText()],{type:"text/plain;charset=utf-8"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);
   a.download=`family_scan_${familyMembers.length}.txt`;a.click();URL.revokeObjectURL(a.href);
+  trackEvent("download_txt",{scan_type:"family"});
 }
 
 function pickDob(raw,en){return /[০-৯]/.test(raw||"")?raw:(en||raw||"")}
@@ -1008,6 +1020,7 @@ function downloadTxt(){
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);
   const nm=(fields[1]?.value||fields[0]?.value||"scan").replace(/[^A-Za-z0-9_\-]/g,"_");
   a.download=`${nm}.txt`;a.click();URL.revokeObjectURL(a.href);
+  trackEvent("download_txt",{scan_type:"single"});
 }
 
 async function cp(txt,btn){
@@ -1016,6 +1029,7 @@ async function cp(txt,btn){
   if(!ok){const t=document.createElement("textarea");t.value=txt;t.style.position="fixed";t.style.left="-9999px";document.body.appendChild(t);t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand("copy")}catch(_){}document.body.removeChild(t)}
   if(ok){
     toast("কপি হয়েছে!");
+    trackEvent("copy_clicked",{scan_type:scanType});
     if(btn){const o=btn.textContent;btn.textContent="✅ কপি!";btn.classList.add("ok");setTimeout(()=>{btn.textContent=o;btn.classList.remove("ok")},1100)}
   }
 }
