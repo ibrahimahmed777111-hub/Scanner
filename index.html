@@ -174,8 +174,8 @@ body.light .guide-hdr{color:#0369a1}
   box-shadow:0 2px 10px rgba(16,185,129,.35);white-space:nowrap
 }
 .key-get-btn{
-  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
-  padding:12px 16px;border-radius:13px;text-decoration:none;font-size:.94rem;font-weight:800;color:#fff;
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;cursor:pointer;
+  padding:12px 16px;border-radius:13px;font-family:inherit;font-size:.94rem;font-weight:800;color:#fff;
   background:linear-gradient(135deg,#0284c7 0%,#6366f1 50%,#ec4899 100%);
   border:1px solid rgba(103,232,249,.52);
   box-shadow:0 8px 24px rgba(99,102,241,.36),0 0 18px rgba(236,72,153,.24);
@@ -183,7 +183,12 @@ body.light .guide-hdr{color:#0369a1}
 }
 .key-get-btn:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(0,229,255,.42),0 0 22px rgba(236,72,153,.32)}
 .key-get-btn:active{transform:scale(.98)}
-.guide-steps{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.key-link-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;
+  padding:6px 10px;border-radius:10px;background:rgba(3,7,18,.44);border:1px dashed rgba(56,189,248,.32)
+}
+body.light .key-link-row{background:rgba(255,255,255,.78)}
+.guide-steps{display:flex;flex-direction:column;gap:8px;margin-top:11px}
 .gstep{
   display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border-radius:11px;
   background:rgba(3,7,18,.56);border:1px solid rgba(148,163,184,.18);
@@ -294,9 +299,59 @@ body.light .dgroup{color:#0284c7}
 .modal{position:fixed;inset:0;background:rgba(2,4,10,.94);backdrop-filter:blur(10px);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px}
 .cbox{position:relative;max-width:96vw;max-height:74vh;overflow:hidden;border:1px solid rgba(0,229,255,.5);border-radius:12px;background:#000;touch-action:none}
 .cbox canvas{display:block;max-width:96vw;max-height:74vh;cursor:crosshair}
-.cam-box{position:relative;width:min(94vw,640px);max-height:72vh;border-radius:16px;overflow:hidden;border:2px solid rgba(0,229,255,.55);background:#000}
-.cam-box video{display:block;width:100%;max-height:72vh;object-fit:contain}
-.cam-guide{position:absolute;inset:8%;border:2px dashed rgba(16,185,129,.75);border-radius:12px;pointer-events:none}
+
+/* Upgraded Pro Camera Modal with NID / Birth Mode + Torch + Safe Spaced Shutter */
+.cam-top-bar{
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  width:min(94vw,600px);background:rgba(8,14,32,.85);border:1px solid rgba(56,189,248,.32);
+  padding:6px 10px;border-radius:999px
+}
+.cam-pill{
+  cursor:pointer;border:1px solid rgba(148,163,184,.3);background:rgba(15,23,42,.8);
+  color:#cbd5e1;padding:6px 13px;border-radius:999px;font-family:inherit;font-size:.79rem;font-weight:800;transition:.15s
+}
+.cam-pill.on{
+  background:linear-gradient(135deg,#10b981,#06b6d4);border-color:#34d399;color:#fff;
+  box-shadow:0 3px 12px rgba(16,185,129,.4)
+}
+.cam-box{
+  position:relative;width:min(94vw,600px);height:64vh;display:flex;align-items:center;justify-content:center;
+  border-radius:18px;overflow:hidden;border:2px solid rgba(0,229,255,.55);background:#000
+}
+.cam-box video{display:block;width:100%;height:100%;object-fit:contain}
+.cam-guide-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;padding:12px}
+.cam-guide{
+  position:relative;border:2.5px dashed #10b981;border-radius:14px;
+  box-shadow:0 0 0 9999px rgba(2,6,18,.48),0 0 18px rgba(16,185,129,.35);
+  transition:all .22s ease;display:flex;align-items:flex-end;justify-content:center
+}
+.cam-guide.nid{width:92%;aspect-ratio:1.586/1;max-height:76%;border-color:#00e5ff;box-shadow:0 0 0 9999px rgba(2,6,18,.52),0 0 18px rgba(0,229,255,.4)}
+.cam-guide.birth{width:84%;height:88%;border-color:#10b981}
+.cam-guide-lbl{
+  margin-bottom:8px;background:rgba(3,7,18,.82);color:#e2e8f0;font-size:.72rem;font-weight:700;
+  padding:3px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16)
+}
+.cam-bot-bar{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;
+  width:min(94vw,600px);padding-top:4px
+}
+.cam-side-btn{
+  cursor:pointer;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.92);
+  color:#e2e8f0;padding:10px 13px;border-radius:12px;font-family:inherit;font-size:.8rem;font-weight:800;
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap
+}
+.cam-side-btn.back{justify-self:start;border-color:rgba(236,72,153,.5);color:#f472b6;background:rgba(236,72,153,.14)}
+.cam-side-btn.torch{justify-self:end;border-color:rgba(56,189,248,.4);color:#67e8f9}
+.cam-side-btn.torch.on{background:linear-gradient(135deg,#f59e0b,#eab308);color:#0f172a;border-color:#fde047;box-shadow:0 0 16px rgba(250,204,21,.5)}
+.cam-shutter{
+  justify-self:center;cursor:pointer;border:2px solid rgba(167,243,208,.75);
+  background:linear-gradient(135deg,#10b981,#06b6d4);color:#fff;
+  padding:13px 22px;border-radius:999px;font-family:inherit;font-size:.94rem;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  box-shadow:0 6px 24px rgba(16,185,129,.45);transition:transform .1s
+}
+.cam-shutter:active{transform:scale(.95)}
+
 .macts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:linear-gradient(135deg,#10b981,#06b6d4);color:#fff;font-weight:800;font-size:.86rem;padding:9px 20px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.2s;z-index:1000}
@@ -347,17 +402,21 @@ footer{text-align:center;color:var(--mu);font-size:.77rem;padding:4px 0 18px}
         <span>🔑 ফ্রি API Key নেই? এখান থেকে নিন</span>
         <span class="free-tag">১০০% ফ্রি</span>
       </div>
-      <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="key-get-btn">
+      <button type="button" class="key-get-btn" onclick="openApiKeyPage()">
         🚀 ফ্রি API Key পেতে এখানে ক্লিক করুন
-      </a>
+      </button>
+      <div class="key-link-row">
+        <span class="sm" style="word-break:break-all">🔗 aistudio.google.com/api-keys</span>
+        <button type="button" class="mbtn pill" onclick="copyKeyLink(this)" style="padding:5px 10px;font-size:.75rem">📋 লিংক কপি</button>
+      </div>
       <div class="guide-steps">
         <div class="gstep">
           <span class="gnum">১</span>
-          <span>উপরের <b>“ফ্রি API Key পেতে এখানে ক্লিক করুন”</b> বাটনে চাপ দিয়ে আপনার Gmail দিয়ে সাইন-ইন করুন।</span>
+          <span>উপরের বাটনে ক্লিক করুন (অথবা প্রিভিউ ব্লক হলে <b>“📋 লিংক কপি”</b> দিয়ে Chrome-এ নতুন ট্যাব খুলে পেস্ট করে Gmail দিয়ে লগইন করুন)।</span>
         </div>
         <div class="gstep">
           <span class="gnum">২</span>
-          <span>নতুন পেজ খুললে <b>“Create API Key”</b> বাটনে ক্লিক করে Key তৈরি করুন এবং সেটি <b>Copy</b> করুন।</span>
+          <span>পেজ খুললে <b>“Create API key”</b> বাটনে চাপ দিয়ে Key তৈরি করুন এবং সেটি <b>Copy</b> করুন।</span>
         </div>
         <div class="gstep">
           <span class="gnum">৩</span>
@@ -532,16 +591,24 @@ footer{text-align:center;color:var(--mu);font-size:.77rem;padding:4px 0 18px}
   <footer>Made by আকাশ from মানিকগঞ্জ • আকাশ স্মার্ট স্ক্যানার</footer>
 </div>
 
-<!-- In-App Portrait-Safe Live Camera Modal -->
+<!-- In-App Camera Modal with NID / Birth Mode, Torch & Centered Shutter -->
 <div id="camModal" class="modal hide">
-  <div class="sm" style="color:#e2e8f0;font-weight:700">📷 ডকুমেন্টটি ফ্রেমে রাখুন (বাড়তি অংশ অটো ক্রপ হবে)</div>
+  <div class="cam-top-bar">
+    <button type="button" id="camModeNid" class="cam-pill on" onclick="setCamDocMode('nid')">🪪 এনআইডি</button>
+    <button type="button" id="camModeBirth" class="cam-pill" onclick="setCamDocMode('birth')">📜 জন্ম নিবন্ধন</button>
+  </div>
   <div class="cam-box">
     <video id="camVid" autoplay playsinline muted></video>
-    <div class="cam-guide"></div>
+    <div class="cam-guide-wrap">
+      <div id="camGuide" class="cam-guide nid">
+        <span id="camGuideLbl" class="cam-guide-lbl">🪪 ফোন সোজা রেখে এনআইডি কার্ড এই ফ্রেমে ধরুন</span>
+      </div>
+    </div>
   </div>
-  <div class="macts">
-    <button class="btn btn-g" onclick="snapLiveCamera()">📸 ছবি তুলুন</button>
-    <button class="btn" onclick="closeLiveCamera()">❌ বন্ধ</button>
+  <div class="cam-bot-bar">
+    <button type="button" class="cam-side-btn back" onclick="closeLiveCamera()">⬅️ ব্যাক</button>
+    <button type="button" class="cam-shutter" onclick="snapLiveCamera()">📸 ছবি তুলুন</button>
+    <button type="button" id="camTorchBtn" class="cam-side-btn torch" onclick="toggleCamTorch()">🔦 ফ্ল্যাশ</button>
   </div>
 </div>
 
@@ -561,14 +628,14 @@ footer{text-align:center;color:var(--mu);font-size:.77rem;padding:4px 0 18px}
 <div id="toast" class="toast">✅ কপি হয়েছে!</div>
 
 <script>
-const KS="akash_scanner_gemini_key_v1",HS="akash_scanner_history_v1",SS="akash_scanner_stats_v1",TS="akash_scanner_theme_v1",LS_LOGO="akash_scanner_logo_v1";
+const KS="akash_scanner_gemini_key_v1",HS="akash_scanner_history_v1",SS="akash_scanner_stats_v1",TS="akash_scanner_theme_v1",LS_LOGO="akash_scanner_logo_v1",AI_KEY_URL="https://aistudio.google.com/api-keys";
 let apiKey="",serverMode=false,scanType="family",imgs=[],fields=[],familyMembers=[],activeFamIdx=0,allFamOpen=false;
 let pdfLoaded=false,cropIdx=0,cropImgObj=null,cropRect=null,dragStart=null,scaleRatio=1,lastBrnStrip="",workingFastModel="",stepCopyIdx=0;
-let camStream=null;
+let camStream=null,camDocMode="nid",camTorch=false;
 const $=id=>document.getElementById(id);
 
 window.addEventListener("DOMContentLoaded",async()=>{
-  initTheme();initBrandLogo();rHist();renderDash();setupDnD();setupCropCanvas();setScanType("family");
+  initTheme();initBrandLogo();rHist();renderDash();setupDnD();setupCropCanvas();setScanType("family");setCamDocMode("nid");
   window.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCrop();closeLiveCamera()}});
   window.addEventListener("popstate",()=>{if(!$("viewResult").classList.contains("hide"))goBackHome(false)});
   window.addEventListener("focus",resetViewport);
@@ -585,6 +652,26 @@ window.addEventListener("DOMContentLoaded",async()=>{
     lockApp();
   }
 });
+
+async function openApiKeyPage(){
+  let opened=false;
+  try{
+    const w=window.open(AI_KEY_URL,"_blank","noopener,noreferrer");
+    if(w&&!w.closed)opened=true;
+  }catch(_){}
+  if(!opened||window.self!==window.top){
+    await writeClipRaw(AI_KEY_URL);
+    toast(opened?"নতুন ট্যাবে না খুললে Chrome-এ Paste করুন (লিংক কপি হয়েছে)":"প্রিভিউ থেকে নতুন ট্যাব ব্লক হয়েছে — লিংক কপি হয়েছে, Chrome-এ Paste করুন!");
+  }
+}
+
+async function copyKeyLink(btn){
+  const ok=await writeClipRaw(AI_KEY_URL);
+  if(ok){
+    toast("লিংক কপি হয়েছে! Chrome-এ নতুন ট্যাব খুলে Paste করুন");
+    if(btn){const o=btn.textContent;btn.textContent="✅ কপি!";setTimeout(()=>btn.textContent=o,1400)}
+  }
+}
 
 function initBrandLogo(){
   const saved=localStorage.getItem(LS_LOGO),img=$("brandLogoImg"),fb=$("brandLogoFallback");
@@ -635,9 +722,43 @@ async function checkServerHealth(){
   }catch(_){return false}
 }
 
+function setCamDocMode(mode){
+  camDocMode=mode;
+  $("camModeNid").classList.toggle("on",mode==="nid");
+  $("camModeBirth").classList.toggle("on",mode==="birth");
+  const g=$("camGuide"),lbl=$("camGuideLbl");
+  g.className="cam-guide "+(mode==="nid"?"nid":"birth");
+  lbl.textContent=mode==="nid"
+    ?"🪪 ফোন সোজা রেখে এনআইডি কার্ড এই ফ্রেমে ধরুন"
+    :"📜 জন্ম নিবন্ধন কাগজ এই ফ্রেমে ধরুন";
+}
+
+function updateTorchBtn(){
+  const b=$("camTorchBtn");if(!b)return;
+  b.classList.toggle("on",camTorch);
+  b.textContent=camTorch?"⚡ ফ্ল্যাশ অন":"🔦 ফ্ল্যাশ";
+}
+
+async function toggleCamTorch(){
+  if(!camStream)return;
+  const track=camStream.getVideoTracks()[0];
+  if(!track)return;
+  const caps=track.getCapabilities?track.getCapabilities():{};
+  if(!caps.torch){toast("এই ব্রাউজারে ফ্ল্যাশলাইট সাপোর্ট নেই");return}
+  camTorch=!camTorch;
+  try{
+    await track.applyConstraints({advanced:[{torch:camTorch}]});
+    updateTorchBtn();
+  }catch(_){
+    camTorch=false;updateTorchBtn();
+    toast("ফ্ল্যাশলাইট চালু করা যায়নি");
+  }
+}
+
 async function openLiveCamera(){
   if(!apiKey&&!serverMode)return lockApp("আগে API Key দিয়ে প্রবেশ করুন।");
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$("ciFallback").click();return}
+  camTorch=false;updateTorchBtn();
   try{
     camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false});
     $("camVid").srcObject=camStream;$("camModal").classList.remove("hide");
@@ -645,6 +766,7 @@ async function openLiveCamera(){
 }
 
 function closeLiveCamera(){
+  camTorch=false;updateTorchBtn();
   if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}
   const vid=$("camVid");if(vid)vid.srcObject=null;
   $("camModal").classList.add("hide");
@@ -652,8 +774,30 @@ function closeLiveCamera(){
 
 async function snapLiveCamera(){
   const vid=$("camVid");if(!vid.videoWidth||!vid.videoHeight)return;
-  const c=document.createElement("canvas");c.width=vid.videoWidth;c.height=vid.videoHeight;
-  c.getContext("2d").drawImage(vid,0,0,c.width,c.height);
+  const vw=vid.videoWidth,vh=vid.videoHeight;
+  let sx=0,sy=0,sw=vw,sh=vh;
+
+  // In NID mode, crop tightly around the horizontal guide frame (+7% safety margin) so upright phone captures clean NID card
+  if(camDocMode==="nid"){
+    try{
+      const vr=vid.getBoundingClientRect(),gr=$("camGuide").getBoundingClientRect();
+      const vRatio=vw/vh,rRatio=vr.width/vr.height;
+      let dispW=vr.width,dispH=vr.height,offX=0,offY=0;
+      if(vRatio>rRatio){dispH=vr.width/vRatio;offY=(vr.height-dispH)/2}
+      else{dispW=vr.height*vRatio;offX=(vr.width-dispW)/2}
+      if(dispW>40&&dispH>40){
+        let x1=((gr.left-vr.left-offX)/dispW)*vw,y1=((gr.top-vr.top-offY)/dispH)*vh;
+        let x2=((gr.right-vr.left-offX)/dispW)*vw,y2=((gr.bottom-vr.top-offY)/dispH)*vh;
+        const padX=(x2-x1)*0.07,padY=(y2-y1)*0.09;
+        x1=Math.max(0,Math.floor(x1-padX));y1=Math.max(0,Math.floor(y1-padY));
+        x2=Math.min(vw,Math.ceil(x2+padX));y2=Math.min(vh,Math.ceil(y2+padY));
+        if(x2-x1>140&&y2-y1>100){sx=x1;sy=y1;sw=x2-x1;sh=y2-y1}
+      }
+    }catch(_){}
+  }
+
+  const c=document.createElement("canvas");c.width=sw;c.height=sh;
+  c.getContext("2d").drawImage(vid,sx,sy,sw,sh,0,0,sw,sh);
   closeLiveCamera();openResultPage();
   setLoad(true,25,"✂️ স্মার্ট অটো ক্রপ ও ছবি প্রস্তুত হচ্ছে...");
   const entry=buildImgEntry(c);
@@ -790,7 +934,6 @@ function showCropStatus(pct){
   el.textContent=`✂️ অটো-ক্রপ: ${toBn(pct)}% বাড়তি অংশ বাদ`;
 }
 
-/* Smart Document Boundary & Content Detector: removes table/bed/irrelevant background BEFORE upload */
 function smartAutoCropCanvas(src){
   if(!$("optTrim").checked||Math.min(src.width,src.height)<220)return{canvas:src,croppedPct:0};
   const maxS=240,sc=Math.min(maxS/src.width,maxS/src.height,1);
