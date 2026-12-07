@@ -111,7 +111,7 @@ header>*:not(.hdr-bg):not(.hdr-shade){position:relative;z-index:1}
   border-radius:20px;padding:15px;margin-bottom:14px;box-shadow:0 12px 32px rgba(0,0,0,.22)
 }
 
-/* API Key Gate — Upgraded Color Grading & Finishing */
+/* API Key Gate */
 .gate-card{
   position:relative;overflow:hidden;max-width:520px;margin:10px auto 16px;text-align:center;
   background:linear-gradient(160deg,rgba(8,16,38,.94) 0%,rgba(12,20,48,.92) 55%,rgba(18,12,42,.94) 100%);
@@ -153,7 +153,6 @@ body.light .gate-title{
 .eye-btn{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:9px;border:1px solid var(--bd);background:var(--card);color:var(--mu);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .gate-err{color:#f43f5e;background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.4);border-radius:10px;padding:8px 12px;font-size:.83rem;margin-top:10px;font-weight:600}
 
-/* Prominent Free API Key Button + Guided Steps */
 .gate-guide{
   margin-top:16px;padding:15px 14px;border-radius:18px;text-align:left;
   background:linear-gradient(145deg,rgba(2,132,199,.13),rgba(99,102,241,.10) 52%,rgba(236,72,153,.10));
@@ -300,7 +299,6 @@ body.light .dgroup{color:#0284c7}
 .cbox{position:relative;max-width:96vw;max-height:74vh;overflow:hidden;border:1px solid rgba(0,229,255,.5);border-radius:12px;background:#000;touch-action:none}
 .cbox canvas{display:block;max-width:96vw;max-height:74vh;cursor:crosshair}
 
-/* Upgraded Pro Camera Modal with NID / Birth Mode + Torch + Safe Spaced Shutter */
 .cam-top-bar{
   display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
   width:min(94vw,600px);background:rgba(8,14,32,.85);border:1px solid rgba(56,189,248,.32);
@@ -777,7 +775,6 @@ async function snapLiveCamera(){
   const vw=vid.videoWidth,vh=vid.videoHeight;
   let sx=0,sy=0,sw=vw,sh=vh;
 
-  // In NID mode, crop tightly around the horizontal guide frame (+7% safety margin) so upright phone captures clean NID card
   if(camDocMode==="nid"){
     try{
       const vr=vid.getBoundingClientRect(),gr=$("camGuide").getBoundingClientRect();
@@ -1118,13 +1115,12 @@ function buildImgEntry(rawSource,skipAutoCrop=false){
   if($("optEnh").checked)src=applyEnhance(src);
 
   const sharpness=calcSharpness(src),W=src.width,H=src.height,croppedPct=auto.croppedPct;
-  const full=croppedPct>=12
-    ?cropToEncoded(src,0,0,W,H,1200,.84)
-    :cropToEncoded(src,0,0,W,H,1050,.82);
+  // Compact crisp single image (~40-70 KB) for ultra-fast upload & processing
+  const full=cropToEncoded(src,0,0,W,H,1050,.80);
 
   let zCore=null;
-  if(croppedPct<12&&Math.max(W,H)>=850){
-    zCore=cropToEncoded(src,Math.round(W*.03),Math.round(H*.14),Math.round(W*.94),Math.round(H*.60),1400,.88);
+  if(croppedPct<10&&H>W*1.15&&Math.max(W,H)>=900){
+    zCore=cropToEncoded(src,Math.round(W*.03),Math.round(H*.14),Math.round(W*.94),Math.round(H*.60),1250,.84);
   }
   const rawCvs=toBoundedCanvas(src,3000);
   return {u:full.u,b64:full.b64,mt:full.mt,zCore,rawCvs,origCvs,sharpness,croppedPct};
@@ -1261,6 +1257,15 @@ function setLoad(busy,pct,msg){
   $("stxt").textContent=msg;$("sbtn").disabled=busy;$("dbtn").disabled=busy;
 }
 
+function parseJsonSafe(raw){
+  const cleaned=String(raw||"").replace(/^```json\s*/i,"").replace(/```$/i,"").trim();
+  try{return JSON.parse(cleaned)}catch(_){
+    const m=cleaned.match(/\{[\s\S]*\}/);
+    if(m)return JSON.parse(m[0]);
+    throw new Error("ডাটা ফরম্যাট পড়া যায়নি");
+  }
+}
+
 async function callAI(parts,models,timeoutMs,rememberFast=true){
   if(serverMode){
     const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),timeoutMs+3000);
@@ -1275,25 +1280,34 @@ async function callAI(parts,models,timeoutMs,rememberFast=true){
   if(rememberFast&&workingFastModel){const i=list.findIndex(m=>m.id===workingFastModel);if(i>0){const[hit]=list.splice(i,1);list.unshift(hit)}}
   let lastErr="";
   for(const m of list){
-    const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),timeoutMs);
-    try{
-      const gc={responseMimeType:"application/json"};
-      if(m.lvl==="budget0")gc.thinkingConfig={thinkingBudget:0};
-      else{if(!m.ultra)gc.mediaResolution="MEDIA_RESOLUTION_HIGH";gc.thinkingConfig={thinkingLevel:m.lvl}}
-      const reqParts=m.ultra?parts.map(p=>p.inline_data?{...p,mediaResolution:{level:"MEDIA_RESOLUTION_ULTRA_HIGH"}}:p):parts;
-      const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m.id}:generateContent?key=${encodeURIComponent(apiKey)}`,{
-        method:"POST",signal:ac.signal,headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({contents:[{role:"user",parts:reqParts}],generationConfig:gc})
-      });
-      clearTimeout(tm);const d=await res.json();
-      if(res.ok&&d?.candidates?.[0]?.content?.parts?.[0]?.text){if(rememberFast)workingFastModel=m.id;return{model:m.id,text:d.candidates[0].content.parts[0].text}}
-      lastErr=d?.error?.message||`HTTP ${res.status}`;
-      if(res.status===400&&/API_KEY_INVALID|API key not valid/i.test(lastErr)){
-        localStorage.removeItem(KS);apiKey="";workingFastModel="";goBackHome(false);
-        lockApp("❌ আপনার API Key-টি অকার্যকর! নতুন সঠিক Key দিন।");throw new Error(lastErr);
+    for(const stripExtra of [false,true]){
+      const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),timeoutMs);
+      try{
+        const gc={responseMimeType:"application/json"};
+        if(!stripExtra&&m.lvl)gc.thinkingConfig={thinkingLevel:m.lvl};
+        const reqParts=(!stripExtra&&m.ultra)?parts.map(p=>p.inline_data?{...p,mediaResolution:{level:"MEDIA_RESOLUTION_ULTRA_HIGH"}}:p):parts;
+        const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m.id}:generateContent?key=${encodeURIComponent(apiKey)}`,{
+          method:"POST",signal:ac.signal,headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({contents:[{role:"user",parts:reqParts}],generationConfig:gc})
+        });
+        clearTimeout(tm);const d=await res.json();
+        const respParts=d?.candidates?.[0]?.content?.parts||[];
+        const ansPart=respParts.find(x=>!x.thought&&x.text)||respParts.find(x=>x.text);
+        if(res.ok&&ansPart?.text){if(rememberFast)workingFastModel=m.id;return{model:m.id,text:ansPart.text}}
+        const errMsg=d?.error?.message||`HTTP ${res.status}`;
+        lastErr=`${m.id}: ${errMsg}`;
+        if(res.status===400&&/API_KEY_INVALID|API key not valid/i.test(errMsg)){
+          localStorage.removeItem(KS);apiKey="";workingFastModel="";goBackHome(false);
+          lockApp("❌ আপনার API Key-টি অকার্যকর! নতুন সঠিক Key দিন।");throw new Error(errMsg);
+        }
+        if(res.status===400&&!stripExtra)continue;
+        break;
+      }catch(e){
+        clearTimeout(tm);
+        lastErr=`${m.id}: ${e.name==="AbortError"?"Timeout":e.message}`;
+        break;
       }
-      if(![400,404,429,503].includes(res.status))break;
-    }catch(e){clearTimeout(tm);lastErr=e.name==="AbortError"?"Timeout":e.message}
+    }
   }
   throw new Error(lastErr||"AI উত্তর পাওয়া যায়নি");
 }
@@ -1303,25 +1317,32 @@ function cropBoxFromRaw(rawCvs,box){
   const [y1,x1,y2,x2]=box.map(Number);if([y1,x1,y2,x2].some(isNaN)||y2<=y1||x2<=x1)return null;
   const W=rawCvs.width,H=rawCvs.height,py=Math.max(24,Math.round((y2-y1)*.42)),px=Math.max(26,Math.round((x2-x1)*.09));
   const cy1=Math.max(0,y1-py),cy2=Math.min(1000,y2+py),cx1=Math.max(0,x1-px),cx2=Math.min(1000,x2+px);
-  return cropToEncoded(rawCvs,Math.round((cx1/1000)*W),Math.round((cy1/1000)*H),Math.max(20,Math.round(((cx2-cx1)/1000)*W)),Math.max(20,Math.round(((cy2-cy1)/1000)*H)),1300,.92);
+  return cropToEncoded(rawCvs,Math.round((cx1/1000)*W),Math.round((cy1/1000)*H),Math.max(20,Math.round(((cx2-cx1)/1000)*W)),Math.max(20,Math.round(((cy2-cy1)/1000)*H)),1200,.88);
 }
 
-const TURBO_MODELS=[{id:"gemini-3.5-flash-lite",lvl:"low",ultra:false},{id:"gemini-3.8-flash",lvl:"low",ultra:false},{id:"gemini-4-hydrogen",lvl:"low",ultra:false},{id:"gemini-2.5-flash-lite",lvl:"budget0",ultra:false}];
-const DEEP_MODELS=[{id:"gemini-4-hydrogen",lvl:"low",ultra:true},{id:"gemini-3.8-flash",lvl:"low",ultra:true},{id:"gemini-3.5-flash-lite",lvl:"low",ultra:false}];
+const TURBO_MODELS=[
+  {id:"gemini-3.5-flash-lite",lvl:"MINIMAL",ultra:false},
+  {id:"gemini-3.1-flash-lite",lvl:"MINIMAL",ultra:false},
+  {id:"gemini-3.8-flash",lvl:"LOW",ultra:false}
+];
+const DEEP_MODELS=[
+  {id:"gemini-3.8-flash",lvl:"LOW",ultra:true},
+  {id:"gemini-3.5-flash-lite",lvl:"LOW",ultra:false},
+  {id:"gemini-3.1-flash-lite",lvl:"LOW",ultra:false}
+];
 
-const P1_PROMPT=`বাংলাদেশি জন্ম নিবন্ধন সনদ ও NID-এর দ্রুত ও নিখুঁত OCR করুন। ১ম ছবি মূল ডকুমেন্ট, ২য় ছবিটি (থাকলে) জুম অংশ।
-1. শুধু নিচের তথ্যগুলো দিন: নিজের নাম (বাংলা/English), বাবার নাম (বাংলা/English), মাতার নাম (বাংলা/English), জন্ম তারিখ ও জন্ম নিবন্ধন/NID নম্বর।
-2. বাংলা নাম থাকলে ইংরেজি বানান (Md., Mst., Akter, Hossain, Rahman, Molla, Khatun, Begum) দিন; ইংরেজি থাকলে বাংলা নামও (লাইলি, নিলুফা, তাসিন) সঠিকভাবে দিন।
-3. বাংলা অঙ্ক: '8'-এর মতো বদ্ধ দুই-গোল = বাংলা ৪ (=4, কখনোই 8 নয়! ১৪=14, ২০০৪=2004)। খোলা বাঁকা হুক = ৮ (=8)। ৫=5, ৬=6।
-4. জন্ম নিবন্ধন/আইডি নম্বর ("id_raw", "id_number_en") ও জন্ম তারিখ ("dob_raw", "dob_en" DD/MM/YYYY) দিন। ১৭ ডিজিট নম্বর গুনে লিখুন।
-5. নম্বরের [ymin, xmin, ymax, xmax] (0-1000) ১ম ছবির সাপেক্ষে "brn_box" ঘরে দিন।
+const P1_PROMPT=`বাংলাদেশি জন্ম নিবন্ধন ও NID-এর দ্রুত নিখুঁত OCR করুন।
+1. শুধু: নিজের নাম (বাংলা/English), বাবা (বাংলা/English), মা (বাংলা/English), জন্ম তারিখ ও ID/জন্ম নিবন্ধন নম্বর দিন।
+2. বাংলা থাকলে English বানান (Md., Mst., Akter, Hossain, Rahman, Molla, Khatun) ও English থাকলে বাংলা নাম (লাইলি, নিলুফা, তাসিন) দিন।
+3. বাংলা অঙ্ক: বদ্ধ দুই-গোল '8'-এর মতো = ৪ (=4, ১৪=14, ২০০৪=2004); খোলা বাঁকা হুক = ৮ (=8); ৫=5, ৬=6।
+4. "dob_en" DD/MM/YYYY ও "id_number_en" (১৭ ডিজিট গুনে) দিন; নম্বরের [ymin,xmin,ymax,xmax](0-1000) "brn_box"-এ দিন।
 JSON: {"document_type":"","name_bn":"","name_en":"","father_name_bn":"","father_name_en":"","mother_name_bn":"","mother_name_en":"","dob_raw":"","dob_en":"","id_raw":"","id_number_en":"","brn_box":[0,0,0,0]}`;
 
 async function scanSingleEntryAI(entry,deep){
   const parts=[{text:P1_PROMPT},{inline_data:{mime_type:entry.mt,data:entry.b64}}];
-  if(entry.zCore)parts.push({inline_data:{mime_type:entry.zCore.mt,data:entry.zCore.b64}});
-  const r1=await callAI(parts,deep?DEEP_MODELS:TURBO_MODELS,deep?14000:7500,!deep);
-  const p=JSON.parse(r1.text.replace(/^```json\s*/i,"").replace(/```$/i,"").trim());
+  if(deep&&entry.zCore)parts.push({inline_data:{mime_type:entry.zCore.mt,data:entry.zCore.b64}});
+  const r1=await callAI(parts,deep?DEEP_MODELS:TURBO_MODELS,deep?20000:10000,!deep);
+  const p=parseJsonSafe(r1.text);
 
   let bestDob=pickDob(p.dob_raw,p.dob_en),bestId=pickId(p.id_raw,p.id_number_en);
   const brnCrop=entry.rawCvs?cropBoxFromRaw(entry.rawCvs,p.brn_box):null,brnStrip=brnCrop?brnCrop.u:"";
@@ -1329,8 +1350,8 @@ async function scanSingleEntryAI(entry,deep){
 
   if(brnCrop&&(deep||(isBirthCert&&bestId.length!==17))){
     try{
-      const p2=[{text:`এই জুম করা স্ট্রিপ থেকে শুধু জন্ম নিবন্ধন / আইডি নম্বরটি দিন। বাংলা '৪' দেখতে ইংরেজি '8'-এর মতো বদ্ধ দুই-গোল (=4), কখনোই 8 নয়! ১৭ ডিজিট গুনে লিখুন। JSON: {"id_raw":"","id_number_en":""}`},{inline_data:{mime_type:brnCrop.mt,data:brnCrop.b64}}];
-      const r2=await callAI(p2,DEEP_MODELS,7000,false),p2j=JSON.parse(r2.text.replace(/^```json\s*/i,"").replace(/```$/i,"").trim());
+      const p2=[{text:`জুম স্ট্রিপ থেকে জন্ম নিবন্ধন/আইডি নম্বর দিন। বাংলা '৪' বদ্ধ দুই-গোল (=4, কখনোই 8 নয়!), ১৭ ডিজিট গুনে লিখুন। JSON: {"id_raw":"","id_number_en":""}`},{inline_data:{mime_type:brnCrop.mt,data:brnCrop.b64}}];
+      const r2=await callAI(p2,DEEP_MODELS,10000,false),p2j=parseJsonSafe(r2.text);
       const zId=pickId(p2j.id_raw,p2j.id_number_en);if(zId&&(zId.length===17||zId.length>=bestId.length))bestId=zId;
     }catch(_){}
   }
@@ -1394,7 +1415,8 @@ async function scanFamilyBatch(batch,deep=false){
       }
     }
   };
-  await Promise.all([worker(),worker()]);
+  const workers=Array.from({length:Math.min(3,batch.length)},()=>worker());
+  await Promise.all(workers);
   setLoad(false,100,`✅ ${toBn(familyMembers.length)} জন সদস্য সম্পন্ন! (${((performance.now()-t0)/1000).toFixed(1)} সেকেন্ড)`);
 }
 
@@ -1499,7 +1521,6 @@ function pickId(raw,en){
   if(/[০-৯]/.test(raw||"")&&r.length>=e.length)return r;return e||r||en||raw||"";
 }
 
-/* Strictly ONLY Fields 1 through 8 */
 function orderFields({nb,ne,fb,fe,mb,me,dob,id}){
   const blk=v=>!v||/^(n\/a|none|null|নেই|পাওয়া যায়নি|-)$/i.test(v.trim());
   nb=blk(nb)?"":nb.trim();ne=blk(ne)?"":ne.trim();if(!ne&&nb)ne=bn2en(nb);if(!nb&&ne)nb=en2bn(ne);
